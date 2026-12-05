@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Madneshwar Admin</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  
+  <div class="admin-layout">
+    <!-- Main content area, sidebar & navbar will be injected via JS -->
+    <main class="main-content" id="main-content">
+      
+      <div class="page-content">
+        <div class="stats-grid">
+          <div class="stat-card glass-panel stat-primary">
+            <div class="stat-info">
+              <h3 id="stat-total">0</h3>
+              <p>Total Shipments</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-boxes"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel stat-success">
+            <div class="stat-info">
+              <h3 id="stat-delivered">0</h3>
+              <p>Delivered</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel stat-warning">
+            <div class="stat-info">
+              <h3 id="stat-transit">0</h3>
+              <p>In Transit</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-truck-moving"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel stat-info-color">
+            <div class="stat-info">
+              <h3 id="stat-pending">0</h3>
+              <p>Pending</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 30px;">
+          <div class="page-header" style="margin-bottom: 20px;">
+            <h3 style="margin:0;">Recent Shipments</h3>
+            <a href="shipment-list.html" class="btn btn-secondary">View All</a>
+          </div>
+          
+          <div class="table-container">
+            <table class="admin-table" id="recent-shipments-table">
+              <thead>
+                <tr>
+                  <th>Tracking No</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recent-shipments-body">
+                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

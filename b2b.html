@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Freight Logistics | Madneshwar Logistics</title>
+  <meta name="description"
+    content="Enterprise B2B freight transportation, Full Truckload (FTL), Less Than Truckload ( PTL), and scheduled industrial supply chain distribution.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/modern-style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCXNT893CM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FCXNT893CM');
+  </script>
+
+  <style>
+    .b2b-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .b2b-split-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .b2b-split-img {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .b2b-split-img img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .b2b-form-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .form-group-modern {
+      margin-bottom: 20px;
+    }
+
+    .form-group-modern label {
+      display: block;
+      font-weight: 600;
+      color: var(--brand-navy);
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .form-control-modern {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--brand-navy);
+      outline: none;
+      transition: var(--trans-fast);
+      background: #f8fafc;
+    }
+
+    .form-control-modern:focus {
+      border-color: var(--brand-teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px var(--brand-teal-glow);
+    }
+
+    @media (max-width: 992px) {
+      .b2b-feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .b2b-split-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .b2b-feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
+        <img src="assets/logo.png" alt="Madneshwar Logistics">
+      </a>
+
+      <nav class="nav-capsule-wrapper" id="navMenu">
+        <ul class="nav-capsule">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="service.html" class="nav-link">
+              Services <span class="dropdown-chevron-btn"><i class="fas fa-chevron-down"></i></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="b2b.html">
+                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  B2B Logistics
+                </a>
+              </li>
+              <li>
+                <a href="b2c.html">
+                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  B2C E-commerce
+                </a>
+              </li>
+              <li>
+                <a href="3lp.html">
+                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  3PL Warehousing
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="track.html" class="nav-link">Track Shipment</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contect.html" class="nav-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Drawer Admin Button -->
+        <div class="mobile-drawer-footer">
+          <a href="admin/index.html" class="mobile-admin-btn">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin/index.html" class="admin-portal-btn" title="Admin Login">
+          <i class="fas fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUBPAGE HERO ==================== -->
+  <section class="subpage-hero"
+    style="background: linear-gradient(135deg, rgba(10, 25, 47, 0.9) 0%, rgba(0, 128, 128, 0.75) 100%), url('assets/madni.png') center/cover no-repeat;">
+    <div class="subpage-hero-content">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <a
+          href="service.html">Services</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <span>B2B
+          Logistics</span>
+      </div>
+      <h1 style="margin-top: 15px;">Enterprise B2B Freight & Transport</h1>
+      <p>High-capacity highway logistics, dedicated fleet management, and scheduled industrial distribution connecting
+        manufacturing centers across India.</p>
+    </div>
+  </section>
+
+  <!-- ==================== B2B PILLARS ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-shield-halved"></i> Industrial Strength</div>
+      <h2>High-Performance Freight Capabilities</h2>
+      <p>Our fleet infrastructure is engineered to move raw materials, finished products, and heavy cargo with strict
+        adherence to timelines.</p>
+    </div>
+
+    <div class="b2b-feature-grid">
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-truck-ramp-box"></i></div>
+        <h3>Full Truckload (FTL)</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Direct point-to-point dedicated vehicles with optimized
+          non-stop routing and zero mid-transit transshipment.</p>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <h3>Part-Truckload ( PTL)</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Economical consolidation of palletized shipments across
+          our synchronized national hub network.</p>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Scheduled Milk Runs</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Regular multi-stop pickup and delivery loops tailored for
+          automotive, electronics, and FMCG distributor networks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPLIT HIGHLIGHT ==================== -->
+  <section class="section section-alt">
+    <div class="b2b-split-section">
+      <div class="b2b-split-img">
+        <img src="assets/madni.png" alt="Fleet of Trucks">
+      </div>
+      <div>
+        <div class="badge-pill" style="margin-bottom: 15px;"><i class="fas fa-satellite"></i> Real-Time Telematics</div>
+        <h2 style="font-size: 2.3rem; margin-bottom: 18px;">Built For Enterprise Compliance</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">
+          Every B2B transport contract comes backed with automated electronic Proof of Delivery (ePOD), SLA guarantees,
+          dedicated key account managers, and continuous telematics monitoring.
+        </p>
+        <ul class="service-feature-list">
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> 24/7 Control Tower & Live GPS Route
+            Tracking</li>
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> Zero Cargo Damage Guarantee with
+            Comprehensive Transit Insurance</li>
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> Automated Monthly Consolidated
+            Billing & Analytics</li>
+        </ul>
+        <a href="contect.html" class="btn btn-primary" style="margin-top: 25px;">
+          <i class="fas fa-handshake"></i> Partner With Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOVABLE STATEMENT / MARQUEE RIBBON ==================== -->
+  <section class="marquee-rect-section">
+    <div class="marquee-rect-container">
+      <div class="marquee-rect-box">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span>Powering Enterprise Supply Chains — Safe, Reliable &amp; On-Time Freight Transport Across
+              India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Powering Enterprise Supply Chains — Safe, Reliable &amp; On-Time Freight Transport Across
+              India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Powering Enterprise Supply Chains — Safe, Reliable &amp; On-Time Freight Transport Across
+              India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Powering Enterprise Supply Chains — Safe, Reliable &amp; On-Time Freight Transport Across
+              India.</span>
+            <span class="sep-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== B2B INQUIRY FORM ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-calculator"></i> Quick Tariff Estimation</div>
+      <h2>Request a B2B Freight Quote</h2>
+      <p>Fill in your route and cargo specifications to receive a customized corporate freight rate proposal within 2
+        hours.</p>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="b2b-form-card">
+        <form id="b2b-quote-form">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group-modern">
+              <label>Origin Hub / City</label>
+              <input type="text" name="origin" class="form-control-modern" placeholder="e.g. Delhi NCR" required>
+            </div>
+            <div class="form-group-modern">
+              <label>Destination Hub / City</label>
+              <input type="text" name="destination" class="form-control-modern" placeholder="e.g. Mumbai" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group-modern">
+              <label>Cargo Type / Weight (Tons)</label>
+              <input type="text" name="cargo" class="form-control-modern" placeholder="e.g. Industrial Steel / 15 Tons"
+                required>
+            </div>
+            <div class="form-group-modern">
+              <label>Service Mode</label>
+              <select name="serviceMode" class="form-control-modern" required>
+                <option value="FTL">Full Truckload (FTL)</option>
+                <option value=" PTL">Part-Truckload ( PTL)</option>
+                <option value="Contract">Dedicated Fleet Contract</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group-modern">
+              <label>Company Name</label>
+              <input type="text" name="company" class="form-control-modern" placeholder="e.g. Acme Corp" required>
+            </div>
+            <div class="form-group-modern">
+              <label>Business Email / Phone</label>
+              <input type="text" name="contact" class="form-control-modern"
+                placeholder="contact@company.com / +91 9876543210" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary"
+            style="width: 100%; padding: 16px; margin-top: 10px; font-size: 1.05rem;">
+            <i class="fas fa-file-invoice"></i> Submit Freight Quote Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-about">
+        <h3
+          style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; font-family: var(--font-heading);">
+          Madneshwar <span style="color: var(--brand-teal-light);">Logistics</span>
+        </h3>
+        <p>
+          Madneshwar Logistics delivers innovative, tech-driven transport and freight management solutions designed to
+          scale Indian enterprises efficiently and sustainably.
+        </p>
+        <div class="social-bar">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="track.html"><i class="fas fa-chevron-right"></i> Track Consignment</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="contect.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="b2b.html"><i class="fas fa-chevron-right"></i> B2B Freight Logistics</a></li>
+          <li><a href="b2c.html"><i class="fas fa-chevron-right"></i> B2C Express Delivery</a></li>
+          <li><a href="3lp.html"><i class="fas fa-chevron-right"></i> 3PL Warehousing</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cold Chain Solutions</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Air Freight Forwarding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact-info">
+          <li>
+            <i class="fas fa-location-dot"></i>
+            <span>Delhi, India</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-volume"></i>
+            <span>+91 7678387423</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope-open-text"></i>
+            <span>sales@madneshwarlogistic.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Madneshwar Logistics. All Rights Reserved. Transforming Logistics Across India.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917678387423" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/navbar.js"></script>
+  <script type="module" src="assets/inquiry-handler.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipment Details - Madneshwar Admin</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  
+  <style>
+    /* Specific styles for timeline visualization */
+    .timeline-container {
+      position: relative;
+      padding-left: 30px;
+      margin-top: 20px;
+    }
+    
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-color);
+    }
+    
+    .timeline-event {
+      position: relative;
+      margin-bottom: 25px;
+    }
+    
+    .timeline-event::before {
+      content: '';
+      position: absolute;
+      left: -25px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+    
+    .timeline-event:last-child::before {
+      background: var(--success);
+      box-shadow: 0 0 0 2px var(--success);
+    }
+    
+    .event-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .event-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .detail-item {
+      background: rgba(255,255,255,0.5);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .detail-value {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="admin-layout">
+    <main class="main-content" id="main-content">
+      <div class="page-content">
+        
+        <div class="page-header" style="margin-bottom: 20px;">
+          <div>
+            <h3 style="margin:0; display: inline-block; margin-right: 15px;">Tracking #<span id="display-tracking"></span></h3>
+            <span id="display-status" class="badge badge-primary">Loading</span>
+          </div>
+          <a id="edit-link" href="#" class="btn btn-secondary"><i class="fas fa-edit"></i> Edit Shipment</a>
+        </div>
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          
+          <!-- Details Left -->
+          <div class="glass-panel" style="padding: 30px; flex: 2; min-width: 300px;">
+            <h4 style="margin-bottom: 20px; color: var(--navy); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Shipment Details</h4>
+            
+            <div class="details-grid" id="details-container">
+              <!-- Content injected via JS -->
+              <div class="text-center" style="grid-column: 1/-1;">Loading...</div>
+            </div>
+          </div>
+          
+          <!-- Timeline Right -->
+          <div class="glass-panel" style="padding: 30px; flex: 1; min-width: 300px;">
+            <h4 style="margin-bottom: 20px; color: var(--navy); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Journey Timeline</h4>
+            
+            <div class="timeline-container" id="timeline-container">
+              <!-- Content injected via JS -->
+              <div class="text-center">Loading...</div>
+            </div>
+          </div>
+          
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/shipment-details.js"></script>
+</body>
+</html>

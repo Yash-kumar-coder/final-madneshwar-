@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Madneshwar Logistics</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+  
+  <div class="login-container glass-panel">
+    <div class="login-header">
+      <h2>Madneshwar</h2>
+      <p>Log in to access the Admin Panel</p>
+    </div>
+    
+    <div id="error-message" class="error-message"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" class="form-control" required placeholder="admin@madneshwar.com">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" class="form-control" required placeholder="••••••••">
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-block mt-3" id="login-btn">
+        Log In <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+      </button>
+    </form>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2C E-commerce & Last-Mile Delivery | Madneshwar Logistics</title>
+  <meta name="description"
+    content="Fast, reliable B2C last-mile doorstep delivery for e-commerce, D2C brands, and retailers with automated tracking and COD reconciliation.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/modern-style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCXNT893CM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FCXNT893CM');
+  </script>
+
+  <style>
+    .b2c-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .b2c-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .b2c-img-box {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .b2c-img-box img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 992px) {
+      .b2c-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .b2c-highlight {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .b2c-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
+        <img src="assets/logo.png" alt="Madneshwar Logistics">
+      </a>
+
+      <nav class="nav-capsule-wrapper" id="navMenu">
+        <ul class="nav-capsule">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="service.html" class="nav-link">
+              Services <span class="dropdown-chevron-btn"><i class="fas fa-chevron-down"></i></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="b2b.html">
+                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  B2B Logistics
+                </a>
+              </li>
+              <li>
+                <a href="b2c.html">
+                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  B2C E-commerce
+                </a>
+              </li>
+              <li>
+                <a href="3lp.html">
+                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  3PL Warehousing
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="track.html" class="nav-link">Track Shipment</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contect.html" class="nav-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Drawer Admin Button -->
+        <div class="mobile-drawer-footer">
+          <a href="admin/index.html" class="mobile-admin-btn">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin/index.html" class="admin-portal-btn" title="Admin Login">
+          <i class="fas fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUBPAGE HERO ==================== -->
+  <section class="subpage-hero"
+    style="background: linear-gradient(135deg, rgba(10, 25, 47, 0.9) 0%, rgba(0, 128, 128, 0.75) 100%), url('assets/b2c-img.jpg') center/cover no-repeat;">
+    <div class="subpage-hero-content">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <a
+          href="service.html">Services</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <span>B2C
+          Delivery</span>
+      </div>
+      <h1 style="margin-top: 15px;">B2C E-commerce & Last-Mile Delivery</h1>
+      <p>Delighting online shoppers with rapid doorstep fulfillment, live SMS tracking, seamless Cash on Delivery (COD),
+        and proactive Non-Delivery (NDR) resolution.</p>
+    </div>
+  </section>
+
+  <!-- ==================== B2C FEATURES ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-bolt"></i> Speed & Precision</div>
+      <h2>Engineered for D2C & Retail Brands</h2>
+      <p>Boost customer satisfaction and repeat sales with high-speed, reliable delivery across tier 1, 2, and 3 pin
+        codes.</p>
+    </div>
+
+    <div class="b2c-grid">
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-truck-fast"></i></div>
+        <h3>Same-Day & Express Dispatch</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Direct sorting hub injection allowing same-day cut-offs
+          and next-day deliveries across major metropolitan regions.</p>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+        <h3>Automated COD Settlement</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Fast, transparent Cash on Delivery reconciliation cycles
+          with direct bank transfers and real-time ledger access.</p>
+      </div>
+
+      <div class="card-modern">
+        <div class="card-icon"><i class="fas fa-shield-cat"></i></div>
+        <h3>Proactive NDR Management</h3>
+        <p style="color: var(--text-muted); margin-top: 8px;">Automated customer re-attempt calls and digital address
+          verification reducing Return to Origin (RTO) rates significantly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HIGHLIGHT SPLIT ==================== -->
+  <section class="section section-alt">
+    <div class="b2c-highlight">
+      <div class="b2c-img-box">
+        <img src="assets/b2c-img.jpg" alt="Doorstep Delivery">
+      </div>
+      <div>
+        <div class="badge-pill" style="margin-bottom: 15px;"><i class="fas fa-mobile-screen"></i> Modern Consumer
+          Experience</div>
+        <h2 style="font-size: 2.3rem; margin-bottom: 18px;">Total Visibility for Your Buyers</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">
+          Keep your customers informed at every milestone with automated SMS alerts, live driver tracking maps, and
+          digital OTP-verified deliveries.
+        </p>
+        <ul class="service-feature-list">
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> 20,000+ Pin Codes Serviced Across
+            India</li>
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> Frictionless Reverse Pickups &
+            Return Logistics</li>
+          <li><i class="fas fa-check-circle" style="color: var(--brand-teal);"></i> Dedicated E-commerce Account
+            Specialists</li>
+        </ul>
+        <a href="contect.html" class="btn btn-primary" style="margin-top: 25px;">
+          <i class="fas fa-rocket"></i> Start Shipping Today
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR B2C DELIVERY PROCESS ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-arrows-split-up-and-left"></i> Workflow Methodology</div>
+      <h2>Our B2C Delivery Process</h2>
+      <p>A streamlined approach to ensure efficient and reliable deliveries</p>
+    </div>
+
+    <div class="process-grid-5">
+      <div class="process-step-card">
+        <div class="process-step-badge">1</div>
+        <h3>Order Integration</h3>
+        <p>Seamless integration with your e-commerce platform to automatically receive and process orders.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">2</div>
+        <h3>Order Fulfillment</h3>
+        <p>Picking, packing, and preparing orders for shipment from our strategically located fulfillment centers.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">3</div>
+        <h3>First-Mile Transportation</h3>
+        <p>Transporting packages from fulfillment centers to our sorting and distribution hubs.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">4</div>
+        <h3>Last-Mile Delivery</h3>
+        <p>Efficient delivery of packages to customers' doorsteps by our trained delivery personnel.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">5</div>
+        <h3>Post-Delivery Support</h3>
+        <p>Handling returns, exchanges, and customer inquiries to ensure complete satisfaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOVABLE STATEMENT / MARQUEE RIBBON ==================== -->
+  <section class="marquee-rect-section">
+    <div class="marquee-rect-container">
+      <div class="marquee-rect-box">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span>From Click to Doorstep — Delivering Speed, Trust &amp; Smiles to Every Home Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>From Click to Doorstep — Delivering Speed, Trust &amp; Smiles to Every Home Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>From Click to Doorstep — Delivering Speed, Trust &amp; Smiles to Every Home Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>From Click to Doorstep — Delivering Speed, Trust &amp; Smiles to Every Home Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-about">
+        <h3
+          style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; font-family: var(--font-heading);">
+          Madneshwar <span style="color: var(--brand-teal-light);">Logistics</span>
+        </h3>
+        <p>
+          Madneshwar Logistics delivers innovative, tech-driven transport and freight management solutions designed to
+          scale Indian enterprises efficiently and sustainably.
+        </p>
+        <div class="social-bar">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="track.html"><i class="fas fa-chevron-right"></i> Track Consignment</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="contect.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="b2b.html"><i class="fas fa-chevron-right"></i> B2B Freight Logistics</a></li>
+          <li><a href="b2c.html"><i class="fas fa-chevron-right"></i> B2C Express Delivery</a></li>
+          <li><a href="3lp.html"><i class="fas fa-chevron-right"></i> 3PL Warehousing</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cold Chain Solutions</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Air Freight Forwarding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact-info">
+          <li>
+            <i class="fas fa-location-dot"></i>
+            <span>Delhi, India</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-volume"></i>
+            <span>+91 7678387423</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope-open-text"></i>
+            <span>sales@madneshwarlogistic.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Madneshwar Logistics. All Rights Reserved. Transforming Logistics Across India.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917678387423" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/navbar.js"></script>
+</body>
+
+</html>

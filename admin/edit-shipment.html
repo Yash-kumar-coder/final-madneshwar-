@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Shipment - Madneshwar Admin</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  
+  <div class="admin-layout">
+    <main class="main-content" id="main-content">
+      <div class="page-content">
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          
+          <!-- Edit Form -->
+          <div class="glass-panel" style="padding: 30px; flex: 2; min-width: 300px;">
+            <h3 style="margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">Edit Shipment Data</h3>
+            
+            <form id="edit-shipment-form">
+              <input type="hidden" id="trackingNumber">
+              
+              <div class="form-grid">
+                
+                <div class="form-group">
+                  <label class="form-label">Invoice Number</label>
+                  <input type="text" id="invoiceNumber" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select id="status" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Current Location</label>
+                  <input type="text" id="currentLocation" class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Origin</label>
+                  <input type="text" id="origin" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Destination</label>
+                  <input type="text" id="destination" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Consignor</label>
+                  <input type="text" id="consignor" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Consignee</label>
+                  <input type="text" id="consignee" class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Chargeable Weight</label>
+                  <input type="text" id="chargeableWeight" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">EDD (Expected Delivery)</label>
+                  <input type="date" id="edd" class="form-control">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label class="form-label">POD Remarks / Summary</label>
+                  <input type="text" id="pod" class="form-control" placeholder="e.g. Delivered & Signed by Receiver">
+                </div>
+
+                <!-- Dedicated Cloudinary POD Document Upload -->
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label class="form-label" style="display: flex; align-items: center; justify-content: space-between;">
+                    <span><i class="fas fa-file-signature" style="color: var(--teal);"></i> Proof of Delivery (POD) Receipt / Document</span>
+                    <span style="font-size: 0.78rem; color: #64748b; font-weight: 500;">Cloudinary Storage</span>
+                  </label>
+                  
+                  <input type="file" id="podFile" accept="image/*,application/pdf" style="display: none;">
+                  <input type="hidden" id="podUrl">
+
+                  <!-- Dropzone Box -->
+                  <div id="pod-drop-zone" class="pod-drop-zone" style="border: 2px dashed #cbd5e1; border-radius: 14px; padding: 24px 20px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.25s ease;">
+                    <div class="pod-drop-content">
+                      <i class="fas fa-cloud-arrow-up" style="font-size: 2rem; color: var(--teal); margin-bottom: 8px; display: block;"></i>
+                      <div style="font-size: 0.95rem; color: var(--navy); font-weight: 600;">
+                        Click to upload / update POD Document
+                      </div>
+                      <div style="font-size: 0.78rem; color: #64748b; margin-top: 4px;">Supports JPG, PNG, WEBP &amp; PDF receipts</div>
+                    </div>
+                  </div>
+
+                  <!-- Upload Progress -->
+                  <div id="pod-uploading-state" style="display: none; padding: 15px; text-align: center; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 10px;">
+                    <div class="spinner" style="width: 28px; height: 28px; margin: 0 auto 8px; border: 3px solid rgba(0,128,128,0.2); border-top-color: var(--teal); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    <div style="font-weight: 600; font-size: 0.9rem; color: var(--navy);" id="pod-upload-status">Uploading to Cloudinary CDN (0%)...</div>
+                    <div style="width: 100%; max-width: 280px; height: 5px; background: #e2e8f0; border-radius: 99px; margin: 8px auto 0; overflow: hidden;">
+                      <div id="pod-progress-bar" style="width: 0%; height: 100%; background: var(--teal); transition: width 0.2s;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Uploaded Preview Card -->
+                  <div id="pod-preview-card" style="display: none; margin-top: 10px; align-items: center; gap: 14px; padding: 14px 18px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+                    <div style="width: 50px; height: 50px; border-radius: 8px; overflow: hidden; background: #f1f5f9; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <img id="pod-thumb-img" src="" alt="POD Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                      <i id="pod-thumb-pdf" class="fas fa-file-pdf" style="display: none; font-size: 2rem; color: #dc2626;"></i>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+                      <strong id="pod-preview-name" style="font-size: 0.9rem; color: var(--navy); word-break: break-all;">POD Document Attached</strong>
+                      <a id="pod-preview-link" href="#" target="_blank" style="font-size: 0.8rem; color: var(--teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Open File in New Tab
+                      </a>
+                    </div>
+                    <button type="button" id="btn-remove-pod" style="background: #fee2e2; color: #dc2626; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Remove POD File">&times;</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div style="margin-top: 30px; display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary" id="update-btn">
+                  <i class="fas fa-save" style="margin-right: 8px;"></i> Update Data
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Add Timeline Form -->
+          <div class="glass-panel" style="padding: 30px; flex: 1; min-width: 300px;">
+            <h3 style="margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">Add Timeline Event</h3>
+            
+            <form id="add-timeline-form">
+              <div class="form-group">
+                <label class="form-label">Event Title (e.g. Dispatched)</label>
+                <input type="text" id="t-title" class="form-control" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Location (e.g. Delhi Hub)</label>
+                <input type="text" id="t-location" class="form-control" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Event Badge (e.g. In Transit)</label>
+                <input type="text" id="t-badge" class="form-control" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Time</label>
+                <input type="datetime-local" id="t-time" class="form-control" required>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn-secondary btn-block" id="timeline-btn">
+                  <i class="fas fa-plus" style="margin-right: 8px;"></i> Add Event
+                </button>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/edit-shipment.js"></script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Our Story & Journey | Madneshwar Logistics</title>
+  <meta name="description"
+    content="Learn about Madneshwar Logistics: delivering excellence since 2020, our milestones, mission, vision, and core values driving India's supply chain revolution.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/modern-style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCXNT893CM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FCXNT893CM');
+  </script>
+
+  <style>
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .about-img-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Milestone Timeline Grid */
+    .timeline-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .timeline-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 34px 28px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 24px rgba(10, 25, 47, 0.04);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 36px rgba(0, 128, 128, 0.12);
+      border-color: var(--brand-teal);
+    }
+
+    .timeline-year-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      align-self: flex-start;
+    }
+
+    .timeline-card.present-card .timeline-year-badge {
+      background: linear-gradient(135deg, #008080 0%, #00d2d3 100%);
+    }
+
+    .timeline-card h3 {
+      font-size: 1.3rem;
+      color: var(--brand-navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .timeline-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    /* Mission & Vision Grid */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .mv-card {
+      background: #ffffff;
+      padding: 44px 38px;
+      border-radius: 24px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 26px rgba(10, 25, 47, 0.04);
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .mv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 128, 128, 0.1);
+      border-color: var(--brand-teal);
+    }
+
+    .mv-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 128, 128, 0.12), rgba(10, 25, 47, 0.06));
+      color: var(--brand-teal);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mv-card h3 {
+      font-size: 1.6rem;
+      color: var(--brand-navy);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .mv-card p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    /* Values Grid */
+    .values-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 34px 26px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 22px rgba(10, 25, 47, 0.03);
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brand-teal);
+      box-shadow: 0 14px 32px rgba(0, 128, 128, 0.12);
+    }
+
+    .value-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #e6f7f7;
+      color: var(--brand-teal);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .value-card h3 {
+      font-size: 1.25rem;
+      color: var(--brand-navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .value-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1080px) {
+      .timeline-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .mv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img-wrap img {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .timeline-grid-6 {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .mv-card {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
+        <img src="assets/logo.png" alt="Madneshwar Logistics">
+      </a>
+
+      <nav class="nav-capsule-wrapper" id="navMenu">
+        <ul class="nav-capsule">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="service.html" class="nav-link">
+              Services <span class="dropdown-chevron-btn"><i class="fas fa-chevron-down"></i></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="b2b.html">
+                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  B2B Logistics
+                </a>
+              </li>
+              <li>
+                <a href="b2c.html">
+                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  B2C E-commerce
+                </a>
+              </li>
+              <li>
+                <a href="3lp.html">
+                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  3PL Warehousing
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="track.html" class="nav-link">Track Shipment</a>
+          </li>
+          <li class="nav-item active">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contect.html" class="nav-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Drawer Admin Button -->
+        <div class="mobile-drawer-footer">
+          <a href="admin/index.html" class="mobile-admin-btn">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin/index.html" class="admin-portal-btn" title="Admin Login">
+          <i class="fas fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUBPAGE HERO ==================== -->
+  <section class="subpage-hero"
+    style="background: linear-gradient(135deg, rgba(10, 25, 47, 0.92) 0%, rgba(0, 128, 128, 0.8) 100%), url('assets/about.jpg') center/cover no-repeat;">
+    <div class="subpage-hero-content">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <span>About
+          Us</span>
+      </div>
+      <div class="badge-pill"
+        style="margin: 15px auto 10px; background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); color: #ffffff;">
+        <i class="fas fa-landmark"></i> About Madneshwar Logistics
+      </div>
+      <h1 style="margin-top: 10px;">Our Story</h1>
+      <p>From humble beginnings to industry leaders in logistics solutions</p>
+    </div>
+  </section>
+
+  <!-- ==================== DELIVERING EXCELLENCE SINCE 2020 ==================== -->
+  <section class="section">
+    <div class="about-story-grid">
+      <div class="about-img-wrap">
+        <img src="assets/about.jpg" alt="Madneshwar Logistics Headquarters">
+      </div>
+      <div>
+        <div class="badge-pill" style="margin-bottom: 15px;">
+          <i class="fas fa-award"></i> Established Heritage
+        </div>
+        <h2 style="font-size: 2.3rem; margin-bottom: 18px; color: var(--brand-navy); line-height: 1.25;">
+          Delivering Excellence Since 2020
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 1.05rem; line-height: 1.75;">
+          Madneshwar Logistics began as a small transport company in Delhi with a vision to revolutionize the logistics
+          industry in India. Over the past 5 years, we've grown exponentially, expanding our services and reach across
+          the country.
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 26px; font-size: 1.05rem; line-height: 1.75;">
+          Today, we stand as one of India's most trusted logistics partners, serving businesses of all sizes with our
+          comprehensive supply chain solutions. Our journey has been marked by continuous innovation, customer-centric
+          approach, and unwavering commitment to reliability.
+        </p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="service.html" class="btn btn-primary">
+            <i class="fas fa-truck-fast"></i> Madneshwar Logistics
+          </a>
+          <a href="https://wa.me/917678387423" target="_blank" rel="noopener noreferrer" class="btn"
+            style="background: #25d366; color: #ffffff; border: 1px solid #25d366; font-weight: 700;">
+            <i class="fab fa-whatsapp"></i> WhatsApp Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR JOURNEY ==================== -->
+  <section class="section section-alt">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-timeline"></i> Historical Growth</div>
+      <h2>Our Journey</h2>
+      <p>Milestones that shaped our growth and success</p>
+    </div>
+
+    <div class="timeline-grid-6">
+      <!-- 2020 -->
+      <div class="timeline-card">
+        <div class="timeline-year-badge">2020</div>
+        <h3>Company Founded</h3>
+        <p>Madneshwar Logistics established in Delhi with a fleet of 5 vehicles and a small team.</p>
+      </div>
+
+      <!-- 2021 -->
+      <div class="timeline-card">
+        <div class="timeline-year-badge">2021</div>
+        <h3>Expansion Phase</h3>
+        <p>Expanded operations to 10 major cities across India with a fleet of 100+ vehicles.</p>
+      </div>
+
+      <!-- 2022 -->
+      <div class="timeline-card">
+        <div class="timeline-year-badge">2022</div>
+        <h3>Technology Integration</h3>
+        <p>Launched our proprietary tracking system and digital platform for real-time shipment monitoring.</p>
+      </div>
+
+      <!-- 2023 -->
+      <div class="timeline-card">
+        <div class="timeline-year-badge">2023</div>
+        <h3>International Operations</h3>
+        <p>Expanded services to international markets with strategic partnerships in other state.</p>
+      </div>
+
+      <!-- 2024 -->
+      <div class="timeline-card">
+        <div class="timeline-year-badge">2024</div>
+        <h3>Sustainability Initiative</h3>
+        <p>Launched our Green Logistics program with eco-friendly vehicles and carbon-neutral shipping options.</p>
+      </div>
+
+      <!-- Present -->
+      <div class="timeline-card present-card">
+        <div class="timeline-year-badge">Present</div>
+        <h3>Industry Leadership</h3>
+        <p>Recognized as one of India's top logistics companies with 50+ warehouses nationwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOVABLE STATEMENT / MARQUEE RIBBON ==================== -->
+  <section class="marquee-rect-section">
+    <div class="marquee-rect-container">
+      <div class="marquee-rect-box">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span>Building the Future of Indian Logistics — Driven by Integrity, Innovation &amp; Excellence.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Building the Future of Indian Logistics — Driven by Integrity, Innovation &amp; Excellence.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Building the Future of Indian Logistics — Driven by Integrity, Innovation &amp; Excellence.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Building the Future of Indian Logistics — Driven by Integrity, Innovation &amp; Excellence.</span>
+            <span class="sep-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR MISSION & VISION ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-compass"></i> Guiding Principles</div>
+      <h2>Our Mission &amp; Vision</h2>
+      <p>The principles that guide our business decisions and operations</p>
+    </div>
+
+    <div class="mv-grid">
+      <!-- Mission -->
+      <div class="mv-card">
+        <div class="mv-icon-box"><i class="fas fa-bullseye"></i></div>
+        <h3>Our Mission</h3>
+        <p>
+          To provide reliable, efficient, and innovative logistics solutions that empower businesses to grow and thrive
+          in a competitive global marketplace. We are committed to delivering excellence through our customer-centric
+          approach, cutting-edge technology, and sustainable practices.
+        </p>
+      </div>
+
+      <!-- Vision -->
+      <div class="mv-card">
+        <div class="mv-icon-box"><i class="fas fa-eye"></i></div>
+        <h3>Our Vision</h3>
+        <p>
+          To be the most trusted and preferred logistics partner in India and beyond, setting industry standards for
+          innovation, reliability, and sustainability. We envision a future where our integrated supply chain solutions
+          drive economic growth while minimizing environmental impact.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR CORE VALUES ==================== -->
+  <section class="section section-alt">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-heart-pulse"></i> Cultural Pillars</div>
+      <h2>Our Core Values</h2>
+      <p>The principles that define our culture and guide our actions</p>
+    </div>
+
+    <div class="values-grid-4">
+      <!-- 1. Integrity -->
+      <div class="value-card">
+        <div class="value-icon-box"><i class="fas fa-scale-balanced"></i></div>
+        <h3>Integrity</h3>
+        <p>We conduct our business with the highest ethical standards, transparency, and honesty in all our dealings.
+        </p>
+      </div>
+
+      <!-- 2. Innovation -->
+      <div class="value-card">
+        <div class="value-icon-box"><i class="fas fa-lightbulb"></i></div>
+        <h3>Innovation</h3>
+        <p>We continuously seek creative solutions and embrace new technologies to improve our services.</p>
+      </div>
+
+      <!-- 3. Teamwork -->
+      <div class="value-card">
+        <div class="value-icon-box"><i class="fas fa-users"></i></div>
+        <h3>Teamwork</h3>
+        <p>We collaborate across departments and with our partners to achieve common goals and deliver excellence.</p>
+      </div>
+
+      <!-- 4. Customer Focus -->
+      <div class="value-card">
+        <div class="value-icon-box"><i class="fas fa-user-check"></i></div>
+        <h3>Customer Focus</h3>
+        <p>We prioritize our customers' needs and strive to exceed their expectations with every interaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-about">
+        <h3
+          style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; font-family: var(--font-heading);">
+          Madneshwar <span style="color: var(--brand-teal-light);">Logistics</span>
+        </h3>
+        <p>
+          Madneshwar Logistics delivers innovative, tech-driven transport and freight management solutions designed to
+          scale Indian enterprises efficiently and sustainably.
+        </p>
+        <div class="social-bar">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="track.html"><i class="fas fa-chevron-right"></i> Track Consignment</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="contect.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="b2b.html"><i class="fas fa-chevron-right"></i> B2B Freight Logistics</a></li>
+          <li><a href="b2c.html"><i class="fas fa-chevron-right"></i> B2C Express Delivery</a></li>
+          <li><a href="3lp.html"><i class="fas fa-chevron-right"></i> 3PL Warehousing</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cold Chain Solutions</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Air Freight Forwarding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact-info">
+          <li>
+            <i class="fas fa-location-dot"></i>
+            <span>Delhi, India</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-volume"></i>
+            <span>+91 7678387423</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope-open-text"></i>
+            <span>sales@madneshwarlogistic.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Madneshwar Logistics. All Rights Reserved. Transforming Logistics Across India.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917678387423" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/navbar.js"></script>
+</body>
+
+</html>

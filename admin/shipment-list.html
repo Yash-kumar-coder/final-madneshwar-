@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipment List - Madneshwar Admin</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  
+  <div class="admin-layout">
+    <main class="main-content" id="main-content">
+      <div class="page-content">
+        
+        <div class="table-container">
+          <div class="table-header">
+            <h3 style="margin: 0;">All Shipments</h3>
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-input" class="form-control" placeholder="Search tracking number...">
+            </div>
+          </div>
+          
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tracking No</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="shipment-table-body">
+              <tr>
+                <td colspan="6" class="text-center">Loading shipments...</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <!-- Pagination -->
+          <div class="pagination" id="pagination-controls">
+            <button class="page-btn" id="prev-page" disabled>Previous</button>
+            <span id="page-info" style="align-self: center; font-weight: 600;">Page 1</span>
+            <button class="page-btn" id="next-page" disabled>Next</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/shipment-list.js"></script>
+</body>
+</html>

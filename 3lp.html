@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3PL Outsourced Logistics & Smart Warehousing | Madneshwar Logistics</title>
+  <meta name="description"
+    content="Strategic 3PL outsourced logistics, multi-client smart warehousing, transportation management, and order fulfillment allowing you to focus on your core business.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/modern-style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCXNT893CM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FCXNT893CM');
+  </script>
+
+  <style>
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .tpl-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .tpl-img-box {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .tpl-img-box img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .tpl-img-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .tpl-feature-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 36px 30px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 25px rgba(10, 25, 47, 0.04);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tpl-feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 36px rgba(0, 128, 128, 0.12);
+      border-color: var(--brand-teal);
+    }
+
+    .tpl-feature-list {
+      list-style: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tpl-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .tpl-feature-list i {
+      color: var(--brand-teal);
+      margin-top: 3px;
+      font-size: 0.9rem;
+    }
+
+    /* Industries Grid */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .industry-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 22px;
+      text-align: center;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 20px rgba(10, 25, 47, 0.03);
+      transition: all 0.35s ease;
+    }
+
+    .industry-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brand-teal);
+      box-shadow: 0 12px 30px rgba(0, 128, 128, 0.12);
+    }
+
+    .industry-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 128, 128, 0.1), rgba(10, 25, 47, 0.05));
+      color: var(--brand-teal);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      transition: all 0.3s ease;
+    }
+
+    .industry-card:hover .industry-icon {
+      background: var(--brand-teal);
+      color: #ffffff;
+      transform: rotate(6deg) scale(1.1);
+    }
+
+    .industry-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 8px;
+    }
+
+    .industry-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Benefits Grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 32px 26px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 22px rgba(10, 25, 47, 0.03);
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brand-teal);
+      box-shadow: 0 14px 32px rgba(0, 128, 128, 0.1);
+    }
+
+    .benefit-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #e6f7f7;
+      color: var(--brand-teal);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.25rem;
+      color: var(--brand-navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .benefit-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Testimonials Author */
+    .author-info h4 {
+      font-size: 1rem;
+      color: var(--brand-navy);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .author-info span {
+      font-size: 0.85rem;
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-navy), var(--brand-teal));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1080px) {
+      .industries-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .tpl-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tpl-split {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .tpl-img-box img {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .industries-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tpl-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .industries-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
+        <img src="assets/logo.png" alt="Madneshwar Logistics">
+      </a>
+
+      <nav class="nav-capsule-wrapper" id="navMenu">
+        <ul class="nav-capsule">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="service.html" class="nav-link">
+              Services <span class="dropdown-chevron-btn"><i class="fas fa-chevron-down"></i></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="b2b.html">
+                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  B2B Logistics
+                </a>
+              </li>
+              <li>
+                <a href="b2c.html">
+                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  B2C E-commerce
+                </a>
+              </li>
+              <li>
+                <a href="3lp.html">
+                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  3PL Warehousing
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="track.html" class="nav-link">Track Shipment</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contect.html" class="nav-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Drawer Admin Button -->
+        <div class="mobile-drawer-footer">
+          <a href="admin/index.html" class="mobile-admin-btn">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin/index.html" class="admin-portal-btn" title="Admin Login">
+          <i class="fas fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUBPAGE HERO ==================== -->
+  <section class="subpage-hero"
+    style="background: linear-gradient(135deg, rgba(10, 25, 47, 0.92) 0%, rgba(0, 128, 128, 0.8) 100%), url('assets/service-img.jpg') center/cover no-repeat;">
+    <div class="subpage-hero-content">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <a
+          href="service.html">Services</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <span>3PL
+          Outsourced Logistics</span>
+      </div>
+      <div class="badge-pill"
+        style="margin: 15px auto 10px; background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); color: #ffffff;">
+        <i class="fas fa-warehouse"></i> Outsourced Logistics Excellence
+      </div>
+      <h1 style="margin-top: 10px;">Outsourced Logistics Excellence</h1>
+      <p>Strategic 3PL solutions that allow you to focus on your core business while we handle your logistics.</p>
+    </div>
+  </section>
+
+  <!-- ==================== STRATEGIC PARTNER SPLIT SECTION ==================== -->
+  <section class="section">
+    <div class="tpl-split">
+      <div class="tpl-img-box">
+        <img src="assets/service-img.jpg" alt="3PL Smart Warehousing & Storage">
+      </div>
+      <div>
+        <div class="badge-pill" style="margin-bottom: 15px;">
+          <i class="fas fa-handshake"></i> Strategic Logistics
+        </div>
+        <h2 style="font-size: 2.3rem; margin-bottom: 18px; color: var(--brand-navy); line-height: 1.25;">
+          Your Strategic Logistics Partner
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 1.02rem; line-height: 1.7;">
+          In today's competitive business landscape, managing logistics operations in-house can be complex and
+          resource-intensive. Our 3rd Party Logistics (3PL) services offer a comprehensive solution by taking over your
+          logistics functions, allowing you to focus on your core competencies and strategic growth initiatives.
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 1.02rem; line-height: 1.7;">
+          As your trusted 3PL partner, we provide end-to-end logistics management, from warehousing and inventory
+          control to transportation and order fulfillment. Our integrated approach ensures seamless coordination across
+          all aspects of your supply chain, delivering efficiency, cost savings, and improved service levels.
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 1.02rem; line-height: 1.7;">
+          With our extensive network, advanced technology, and experienced team, we have the capabilities to handle
+          logistics operations of any scale or complexity. We work closely with you to understand your business
+          requirements and develop customized solutions that align with your strategic objectives.
+        </p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="contect.html" class="btn btn-primary">
+            <i class="fas fa-warehouse"></i> 3PL Logistics
+          </a>
+          <a href="https://wa.me/917678387423" target="_blank" rel="noopener noreferrer" class="btn"
+            style="background: #25d366; color: #ffffff; border: 1px solid #25d366; font-weight: 700;">
+            <i class="fab fa-whatsapp"></i> WhatsApp Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR 3PL SERVICES ==================== -->
+  <section class="section section-alt">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-boxes-stacked"></i> Full-Spectrum Solutions</div>
+      <h2>Our 3PL Services</h2>
+      <p>Comprehensive outsourced logistics solutions tailored to your business needs</p>
+    </div>
+
+    <div class="tpl-grid">
+      <!-- 1. Warehousing & Distribution -->
+      <div class="tpl-feature-card">
+        <div class="card-icon"><i class="fas fa-warehouse"></i></div>
+        <h3 style="font-size: 1.35rem; color: var(--brand-navy); margin-bottom: 8px;">Warehousing &amp; Distribution
+        </h3>
+        <p style="color: var(--text-muted); line-height: 1.6;">Strategic warehousing solutions with advanced inventory
+          management and distribution capabilities.</p>
+        <ul class="tpl-feature-list">
+          <li><i class="fas fa-check-circle"></i> Multi-client and dedicated warehousing</li>
+          <li><i class="fas fa-check-circle"></i> Advanced inventory management systems</li>
+          <li><i class="fas fa-check-circle"></i> Cross-docking and transloading services</li>
+          <li><i class="fas fa-check-circle"></i> Value-added services (kitting, labeling)</li>
+        </ul>
+      </div>
+
+      <!-- 2. Transportation Management -->
+      <div class="tpl-feature-card">
+        <div class="card-icon"><i class="fas fa-truck-moving"></i></div>
+        <h3 style="font-size: 1.35rem; color: var(--brand-navy); margin-bottom: 8px;">Transportation Management</h3>
+        <p style="color: var(--text-muted); line-height: 1.6;">Comprehensive transportation solutions to optimize your
+          freight movements and reduce costs.</p>
+        <ul class="tpl-feature-list">
+          <li><i class="fas fa-check-circle"></i> Carrier procurement and management</li>
+          <li><i class="fas fa-check-circle"></i> Route optimization and planning</li>
+          <li><i class="fas fa-check-circle"></i> Freight audit and payment services</li>
+          <li><i class="fas fa-check-circle"></i> Multi-modal transportation solutions</li>
+        </ul>
+      </div>
+
+      <!-- 3. Order Fulfillment -->
+      <div class="tpl-feature-card">
+        <div class="card-icon"><i class="fas fa-box-open"></i></div>
+        <h3 style="font-size: 1.35rem; color: var(--brand-navy); margin-bottom: 8px;">Order Fulfillment</h3>
+        <p style="color: var(--text-muted); line-height: 1.6;">Efficient order processing and fulfillment services to
+          meet your customers' expectations.</p>
+        <ul class="tpl-feature-list">
+          <li><i class="fas fa-check-circle"></i> Order processing and management</li>
+          <li><i class="fas fa-check-circle"></i> Pick, pack, and ship operations</li>
+          <li><i class="fas fa-check-circle"></i> Returns processing and reverse logistics</li>
+          <li><i class="fas fa-check-circle"></i> Customized fulfillment solutions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR 3PL PROCESS ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-arrows-split-up-and-left"></i> Workflow Methodology</div>
+      <h2>Our 3PL Process</h2>
+      <p>A systematic approach to delivering exceptional outsourced logistics services</p>
+    </div>
+
+    <div class="process-grid-5">
+      <div class="process-step-card">
+        <div class="process-step-badge">1</div>
+        <h3>Assessment &amp; Planning</h3>
+        <p>We conduct a thorough assessment of your current logistics operations and develop a customized 3PL strategy
+          aligned with your business goals.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">2</div>
+        <h3>Integration &amp; Implementation</h3>
+        <p>We seamlessly integrate our systems with yours and implement the 3PL solution with minimal disruption to your
+          operations.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">3</div>
+        <h3>Operations Management</h3>
+        <p>We take over the day-to-day management of your logistics operations, ensuring efficiency and service
+          excellence.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">4</div>
+        <h3>Performance Monitoring</h3>
+        <p>We continuously monitor performance against KPIs and provide regular reports on logistics operations and
+          improvements.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">5</div>
+        <h3>Continuous Improvement</h3>
+        <p>We regularly review and optimize processes to drive continuous improvement in efficiency and
+          cost-effectiveness.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOVABLE STATEMENT / MARQUEE RIBBON ==================== -->
+  <section class="marquee-rect-section">
+    <div class="marquee-rect-container">
+      <div class="marquee-rect-box">
+        <div class="marquee-track">
+          <div class="marquee-item">
+            <span>Seamless 3PL Warehousing &amp; Distribution — Empowering Enterprise Supply Chains Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Seamless 3PL Warehousing &amp; Distribution — Empowering Enterprise Supply Chains Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Seamless 3PL Warehousing &amp; Distribution — Empowering Enterprise Supply Chains Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+          <div class="marquee-item">
+            <span>Seamless 3PL Warehousing &amp; Distribution — Empowering Enterprise Supply Chains Across India.</span>
+            <span class="sep-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INDUSTRIES WE SERVE ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-layer-group"></i> Sector Expertise</div>
+      <h2>Industries We Serve</h2>
+      <p>Specialized 3PL solutions for diverse industry sectors</p>
+    </div>
+
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-icon"><i class="fas fa-cart-shopping"></i></div>
+        <h3>E-commerce</h3>
+        <p>High-velocity pick &amp; pack, multi-channel marketplace integration, and rapid order dispatch.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-icon"><i class="fas fa-industry"></i></div>
+        <h3>Manufacturing</h3>
+        <p>Inbound raw materials storage, JIT line feeding, and finished goods inventory management.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-icon"><i class="fas fa-heart-pulse"></i></div>
+        <h3>Healthcare</h3>
+        <p>Temperature-controlled storage, batch and expiry tracking, and pharma-compliant distribution.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-icon"><i class="fas fa-microchip"></i></div>
+        <h3>Technology</h3>
+        <p>High-value electronics storage, serial number tracking, and secure anti-static handling.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-icon"><i class="fas fa-shirt"></i></div>
+        <h3>Retail &amp; Apparel</h3>
+        <p>Garment-on-hanger storage, seasonal inventory buffer management, and reverse logistics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BENEFITS OF OUR 3PL SERVICES ==================== -->
+  <section class="section section-alt">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-trophy"></i> Key Advantages</div>
+      <h2>Benefits of Our 3PL Services</h2>
+      <p>How outsourcing logistics to Madneshwar can transform your business</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon-box"><i class="fas fa-piggy-bank"></i></div>
+        <h3>Cost Savings</h3>
+        <p>Reduce logistics costs through economies of scale, optimized processes, and elimination of capital
+          investments in logistics infrastructure.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon-box"><i class="fas fa-bullseye"></i></div>
+        <h3>Focus on Core Business</h3>
+        <p>Free up resources and management attention to focus on your core competencies and strategic business
+          initiatives.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon-box"><i class="fas fa-arrow-trend-up"></i></div>
+        <h3>Scalability &amp; Flexibility</h3>
+        <p>Easily scale your logistics operations up or down based on seasonal demands and business growth without
+          long-term commitments.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon-box"><i class="fas fa-award"></i></div>
+        <h3>Access to Expertise</h3>
+        <p>Leverage our logistics expertise, advanced technology, and industry best practices without building in-house
+          capabilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLIENT SUCCESS STORIES ==================== -->
+  <section class="section" id="testimonials">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-star"></i> Client Testimonials</div>
+      <h2>Client Success Stories</h2>
+      <p>How our 3PL services have helped businesses optimize their supply chains</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <!-- Story 1 -->
+      <div class="testimonial-card">
+        <div class="testimonial-top">
+          <i class="fas fa-quote-left testimonial-quote-icon"></i>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "Outsourcing our logistics to Madneshwar has been a game-changer for our business. We've reduced logistics
+          costs by 30% while improving delivery times and customer satisfaction."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SV</div>
+          <div class="author-info">
+            <h4>Sanjay Verma</h4>
+            <span>TechGrowth Solutions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 2 -->
+      <div class="testimonial-card">
+        <div class="testimonial-top">
+          <i class="fas fa-quote-left testimonial-quote-icon"></i>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "The 3PL services provided by Madneshwar have allowed us to expand our market reach without the need for
+          significant capital investment in logistics infrastructure."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">KR</div>
+          <div class="author-info">
+            <h4>Kavita Reddy</h4>
+            <span>FashionForward Retail</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 3 -->
+      <div class="testimonial-card">
+        <div class="testimonial-top">
+          <i class="fas fa-quote-left testimonial-quote-icon"></i>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <p class="testimonial-text">
+          "Madneshwar's expertise in 3PL has transformed our supply chain operations. Their technology integration and
+          process optimization have delivered exceptional results."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RI</div>
+          <div class="author-info">
+            <h4>Rajesh Iyer</h4>
+            <span>MediCare Supplies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-about">
+        <h3
+          style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; font-family: var(--font-heading);">
+          Madneshwar <span style="color: var(--brand-teal-light);">Logistics</span>
+        </h3>
+        <p>
+          Madneshwar Logistics delivers innovative, tech-driven transport and freight management solutions designed to
+          scale Indian enterprises efficiently and sustainably.
+        </p>
+        <div class="social-bar">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="track.html"><i class="fas fa-chevron-right"></i> Track Consignment</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="contect.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="b2b.html"><i class="fas fa-chevron-right"></i> B2B Freight Logistics</a></li>
+          <li><a href="b2c.html"><i class="fas fa-chevron-right"></i> B2C Express Delivery</a></li>
+          <li><a href="3lp.html"><i class="fas fa-chevron-right"></i> 3PL Warehousing</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cold Chain Solutions</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Air Freight Forwarding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact-info">
+          <li>
+            <i class="fas fa-location-dot"></i>
+            <span>Delhi, India</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-volume"></i>
+            <span>+91 7678387423</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope-open-text"></i>
+            <span>sales@madneshwarlogistic.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Madneshwar Logistics. All Rights Reserved. Transforming Logistics Across India.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917678387423" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/navbar.js"></script>
+</body>
+
+</html>

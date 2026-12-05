@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Shipment - Madneshwar Admin</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  
+  <style>
+    /* Preview Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .modal-header {
+      padding: 20px 28px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      color: #64748b;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .btn-close-modal:hover {
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 26px 28px;
+      overflow-y: auto;
+    }
+
+    .preview-banner {
+      background: linear-gradient(135deg, #0a2540 0%, #008080 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .prev-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prev-docket {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #00d2d3;
+      letter-spacing: 0.5px;
+    }
+
+    .prev-val-highlight {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .prev-val {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-status.Pending { background: #e0f2fe; color: #0284c7; }
+    .badge-status.InTransit { background: #fef3c7; color: #d97706; }
+    .badge-status.Delivered { background: #dcfce7; color: #15803d; }
+    .badge-status.Cancelled { background: #fee2e2; color: #b91c1c; }
+
+    .preview-sections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .prev-section-box {
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .prev-section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prev-section-title i {
+      color: var(--teal);
+    }
+
+    .prev-route-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prev-route-point {
+      flex: 1;
+    }
+
+    .prev-route-point strong {
+      display: block;
+      font-size: 1rem;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .prev-route-point p {
+      font-size: 0.88rem;
+      color: #475569;
+      margin: 2px 0 0;
+    }
+
+    .prev-route-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .prev-route-tag.from { background: #e0f2fe; color: #0369a1; }
+    .prev-route-tag.to { background: #dcfce7; color: #15803d; }
+
+    .prev-route-arrow {
+      color: #94a3b8;
+      font-size: 1.2rem;
+    }
+
+    .prev-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .prev-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .prev-item strong {
+      font-size: 0.92rem;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      padding: 16px 28px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* POD Upload Styles */
+    .pod-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pod-drop-zone:hover, .pod-drop-zone.dragover {
+      border-color: var(--teal);
+      background: #f0fdfa;
+    }
+
+    .pod-upload-icon {
+      font-size: 2.4rem;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .pod-upload-text {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .pod-upload-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .pod-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .pod-preview-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pod-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pod-preview-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pod-preview-info strong {
+      font-size: 0.95rem;
+      color: var(--navy);
+      word-break: break-all;
+    }
+
+    .pod-view-link {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-remove-pod {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-remove-pod:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .preview-banner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .preview-sections-grid {
+        grid-template-columns: 1fr;
+      }
+      .prev-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="admin-layout">
+    <main class="main-content" id="main-content">
+      <div class="page-content">
+        
+        <div class="glass-panel" style="padding: 30px;">
+          <h3 style="margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">Shipment Details</h3>
+          
+          <form id="create-shipment-form">
+            <div class="form-grid">
+              
+              <div class="form-group">
+                <label class="form-label">Tracking Number (Required)</label>
+                <input type="text" id="trackingNumber" class="form-control" required placeholder="e.g. 1010649188">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Invoice Number</label>
+                <input type="text" id="invoiceNumber" class="form-control" placeholder="e.g. INV-2025-001">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Number of Packages</label>
+                <input type="number" id="packageCount" class="form-control" placeholder="e.g. 10">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">CNote Date</label>
+                <input type="date" id="cnoteDate" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Origin</label>
+                <input type="text" id="origin" class="form-control" placeholder="e.g. Delhi Hub">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Destination</label>
+                <input type="text" id="destination" class="form-control" placeholder="e.g. Mumbai Gateway">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Consignor (Sender)</label>
+                <input type="text" id="consignor" class="form-control" placeholder="e.g. ABC Enterprises">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Consignee (Receiver)</label>
+                <input type="text" id="consignee" class="form-control" placeholder="e.g. XYZ Logistics Ltd">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">From City</label>
+                <input type="text" id="fromCity" class="form-control" placeholder="e.g. New Delhi">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">To City</label>
+                <input type="text" id="toCity" class="form-control" placeholder="e.g. Mumbai">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Chargeable Weight</label>
+                <input type="text" id="chargeableWeight" class="form-control" placeholder="e.g. 120 kg">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">EDD (Expected Delivery)</label>
+                <input type="date" id="edd" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">EEDD</label>
+                <input type="date" id="eedd" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Cancelled</label>
+                <select id="cancelled" class="form-control">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Current Location</label>
+                <input type="text" id="currentLocation" class="form-control" placeholder="e.g. Delhi Central Sorting Hub">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">EDD Reason</label>
+                <input type="text" id="eddReason" class="form-control" placeholder="e.g. On Schedule">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Boxes</label>
+                <input type="text" id="boxes" class="form-control" placeholder="e.g. 5 Corrugated Cartons">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Shipment Value</label>
+                <input type="text" id="shipmentValue" class="form-control" placeholder="e.g. ₹ 45,000">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Cnote Display</label>
+                <input type="text" id="cnote" class="form-control" placeholder="e.g. CN-99420">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Booking Date</label>
+                <input type="date" id="bookingDate" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Unloading Date</label>
+                <input type="date" id="unloadingDate" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">POD Remarks / Summary</label>
+                <input type="text" id="pod" class="form-control" placeholder="e.g. Received by Mr. Rajesh (OTP: 8942)">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Initial Status</label>
+                <select id="status" class="form-control">
+                  <option value="Pending">Pending</option>
+                  <option value="In Transit">In Transit</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <!-- Dedicated Cloudinary POD Document Upload -->
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label" style="display: flex; align-items: center; justify-content: space-between;">
+                  <span><i class="fas fa-file-signature" style="color: var(--teal);"></i> Proof of Delivery (POD) Receipt / Document</span>
+                  <span style="font-size: 0.78rem; color: #64748b; font-weight: 500;">Cloudinary Storage</span>
+                </label>
+                
+                <input type="file" id="podFile" accept="image/*,application/pdf" style="display: none;">
+                <input type="hidden" id="podUrl">
+
+                <!-- Dropzone Box -->
+                <div id="pod-drop-zone" class="pod-drop-zone">
+                  <div class="pod-drop-content">
+                    <i class="fas fa-cloud-arrow-up pod-upload-icon"></i>
+                    <div class="pod-upload-text">
+                      <strong>Click to upload POD Document</strong> or drag &amp; drop here
+                    </div>
+                    <div class="pod-upload-hint">Supports JPG, PNG, WEBP receipts &amp; PDF files (Direct Cloudinary Upload)</div>
+                  </div>
+                </div>
+
+                <!-- Upload Progress -->
+                <div id="pod-uploading-state" style="display: none; padding: 20px; text-align: center; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; margin-top: 10px;">
+                  <div class="spinner" style="width: 32px; height: 32px; margin: 0 auto 10px; border: 3px solid rgba(0,128,128,0.2); border-top-color: var(--teal); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                  <div style="font-weight: 600; color: var(--navy);" id="pod-upload-status">Uploading to Cloudinary CDN (0%)...</div>
+                  <div style="width: 100%; max-width: 340px; height: 6px; background: #e2e8f0; border-radius: 99px; margin: 10px auto 0; overflow: hidden;">
+                    <div id="pod-progress-bar" style="width: 0%; height: 100%; background: var(--teal); transition: width 0.2s;"></div>
+                  </div>
+                </div>
+
+                <!-- Uploaded Preview Card -->
+                <div id="pod-preview-card" class="pod-preview-card" style="display: none; margin-top: 10px;">
+                  <div class="pod-preview-thumb">
+                    <img id="pod-thumb-img" src="" alt="POD Preview" style="display: none;">
+                    <i id="pod-thumb-pdf" class="fas fa-file-pdf" style="display: none; font-size: 2.2rem; color: #dc2626;"></i>
+                  </div>
+                  <div class="pod-preview-info">
+                    <strong id="pod-preview-name">receipt.jpg</strong>
+                    <span id="pod-preview-meta" style="font-size: 0.8rem; color: #16a34a; font-weight: 600;"><i class="fas fa-check-circle"></i> Uploaded to Cloudinary</span>
+                    <a id="pod-preview-link" href="#" target="_blank" class="pod-view-link"><i class="fas fa-arrow-up-right-from-square"></i> Open High-Res File</a>
+                  </div>
+                  <button type="button" class="btn-remove-pod" id="btn-remove-pod" title="Remove POD File">&times;</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="margin-top: 30px; display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" id="preview-btn" style="padding: 12px 24px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fas fa-eye"></i> Preview Shipment
+              </button>
+              <button type="submit" class="btn btn-primary" id="submit-btn" style="min-width: 200px;">
+                <i class="fas fa-save" style="margin-right: 8px;"></i> Create Shipment
+              </button>
+            </div>
+            
+          </form>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SHIPMENT PREVIEW MODAL ==================== -->
+  <div id="preview-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <h3 style="margin: 0; font-size: 1.35rem; color: var(--navy);"><i class="fas fa-eye" style="color: var(--teal);"></i> Shipment Preview</h3>
+          <span id="prev-status-badge" class="badge-status Pending">Pending</span>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-modal-x" title="Close Preview">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview-banner">
+          <div>
+            <span class="prev-label">DOCKET NUMBER</span>
+            <div class="prev-docket" id="prev-trackingNumber">-</div>
+          </div>
+          <div>
+            <span class="prev-label">INVOICE NUMBER</span>
+            <div class="prev-val-highlight" id="prev-invoiceNumber">-</div>
+          </div>
+          <div>
+            <span class="prev-label">CNOTE DATE</span>
+            <div class="prev-val" id="prev-cnoteDate">-</div>
+          </div>
+          <div>
+            <span class="prev-label">CURRENT STATUS</span>
+            <div class="prev-val" id="prev-status">-</div>
+          </div>
+        </div>
+
+        <div class="preview-sections-grid">
+          <!-- Consignor / Consignee Route Box -->
+          <div class="prev-section-box">
+            <h4 class="prev-section-title"><i class="fas fa-route"></i> Route &amp; Parties</h4>
+            <div class="prev-route-flow">
+              <div class="prev-route-point">
+                <span class="prev-route-tag from">ORIGIN / SENDER</span>
+                <strong id="prev-consignor">-</strong>
+                <p id="prev-fromCity">-</p>
+                <small id="prev-origin" style="color: #64748b; font-size: 0.8rem;">-</small>
+              </div>
+              <div class="prev-route-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="prev-route-point">
+                <span class="prev-route-tag to">DESTINATION / RECEIVER</span>
+                <strong id="prev-consignee">-</strong>
+                <p id="prev-toCity">-</p>
+                <small id="prev-destination" style="color: #64748b; font-size: 0.8rem;">-</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cargo Specifications -->
+          <div class="prev-section-box">
+            <h4 class="prev-section-title"><i class="fas fa-box"></i> Cargo &amp; Specifications</h4>
+            <div class="prev-details-grid">
+              <div class="prev-item">
+                <span>Number of Packages</span>
+                <strong id="prev-packageCount">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Boxes</span>
+                <strong id="prev-boxes">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Chargeable Weight</span>
+                <strong id="prev-chargeableWeight">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Shipment Value</span>
+                <strong id="prev-shipmentValue">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Cnote Display</span>
+                <strong id="prev-cnote">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Current Location</span>
+                <strong id="prev-currentLocation">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Schedule & Timeline -->
+          <div class="prev-section-box" style="grid-column: 1 / -1;">
+            <h4 class="prev-section-title"><i class="fas fa-calendar-check"></i> Timeline &amp; Delivery Schedule</h4>
+            <div class="prev-details-grid" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="prev-item">
+                <span>Booking Date</span>
+                <strong id="prev-bookingDate">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Expected Delivery (EDD)</span>
+                <strong id="prev-edd">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>EEDD</span>
+                <strong id="prev-eedd">-</strong>
+              </div>
+              <div class="prev-item">
+                <span>Unloading Date</span>
+                <strong id="prev-unloadingDate">-</strong>
+              </div>
+              <div class="prev-item" style="grid-column: span 2;">
+                <span>EDD Reason</span>
+                <strong id="prev-eddReason">-</strong>
+              </div>
+              <div class="prev-item" style="grid-column: span 2;">
+                <span>Proof of Delivery (POD) Info</span>
+                <strong id="prev-pod">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-modal-edit">
+          <i class="fas fa-edit"></i> Edit Details
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-modal-confirm">
+          <i class="fas fa-check-circle"></i> Confirm &amp; Create Shipment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" style="position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; background: var(--success); color: white; border-radius: 8px; box-shadow: var(--shadow-lg); transition: all 0.3s; transform: translateY(100px); opacity: 0; z-index: 9999;">
+    Shipment created successfully!
+  </div>
+
+  <script type="module" src="js/create-shipment.js"></script>
+</body>
+</html>

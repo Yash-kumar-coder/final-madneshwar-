@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Madneshwar Logistics</title>
+  <meta name="description"
+    content="Comprehensive logistics services: B2B freight transportation, B2C last-mile deliveries, 3PL warehousing, and customized supply chain operations.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/modern-style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FCXNT893CM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FCXNT893CM');
+  </script>
+
+  <style>
+    .services-grid-full {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .service-card-deep {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: var(--trans-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card-deep:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(0, 128, 128, 0.3);
+    }
+
+    .service-card-deep img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .service-card-deep-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .service-feature-list {
+      list-style: none;
+      margin: 15px 0 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .service-feature-list li i {
+      color: var(--brand-teal);
+      font-size: 0.85rem;
+    }
+
+    /* Comparison Table */
+    .comparison-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      overflow-x: auto;
+    }
+
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .modern-table th,
+    .modern-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .modern-table th {
+      background: rgba(10, 25, 47, 0.03);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    @media (max-width: 992px) {
+      .services-grid-full {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid-full {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
+        <img src="assets/logo.png" alt="Madneshwar Logistics">
+      </a>
+
+      <nav class="nav-capsule-wrapper" id="navMenu">
+        <ul class="nav-capsule">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item active">
+            <a href="service.html" class="nav-link">
+              Services <span class="dropdown-chevron-btn"><i class="fas fa-chevron-down"></i></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="b2b.html">
+                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  B2B Logistics
+                </a>
+              </li>
+              <li>
+                <a href="b2c.html">
+                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  B2C E-commerce
+                </a>
+              </li>
+              <li>
+                <a href="3lp.html">
+                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  3PL Warehousing
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="track.html" class="nav-link">Track Shipment</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contect.html" class="nav-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Drawer Admin Button -->
+        <div class="mobile-drawer-footer">
+          <a href="admin/index.html" class="mobile-admin-btn">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin/index.html" class="admin-portal-btn" title="Admin Login">
+          <i class="fas fa-shield-halved"></i>
+          <span>Admin</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUBPAGE HERO ==================== -->
+  <section class="subpage-hero">
+    <div class="subpage-hero-content">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
+        <span>Services</span>
+      </div>
+      <h1 style="margin-top: 15px;">Enterprise Logistics Solutions</h1>
+      <p>Customized transportation, warehousing, and fulfillment infrastructure designed to power high-growth commerce
+        and industrial supply chains.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES BREAKDOWN ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-cubes"></i> End-to-End Capabilities</div>
+      <h2>Engineered For Every Supply Chain Need</h2>
+      <p>From palletized truckload distribution to doorstep e-commerce fulfillment, discover our core operational
+        services.</p>
+    </div>
+
+    <div class="services-grid-full">
+      <!-- 1. B2B Freight -->
+      <div class="service-card-deep">
+        <img src="assets/b2b-hero.jpg" alt="B2B Logistics">
+        <div class="service-card-deep-body">
+          <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">Corporate & Industrial</div>
+          <h3>B2B Freight Logistics</h3>
+          <p>Scheduled Full Truckload (FTL) and Less Than Truckload ( PTL) services connecting manufacturing hubs,
+            warehouses, and distributor networks across India.</p>
+          <ul class="service-feature-list">
+            <li><i class="fas fa-check-circle"></i> Nationwide multi-hub distribution</li>
+            <li><i class="fas fa-check-circle"></i> Dedicated fleet allocation & GPS monitoring</li>
+            <li><i class="fas fa-check-circle"></i> Customized bulk tariff SLAs</li>
+          </ul>
+          <a href="b2b.html" class="btn btn-primary" style="margin-top: auto;">
+            Explore B2B Logistics <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. B2C Delivery -->
+      <div class="service-card-deep">
+        <img src="assets/b2c-img.jpg" alt="B2C Last-Mile Delivery">
+        <div class="service-card-deep-body">
+          <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">E-commerce & Retail</div>
+          <h3>B2C Last-Mile Delivery</h3>
+          <p>High-speed doorstep delivery for D2C brands, online marketplaces, and retail chains with real-time customer
+            tracking and Cash on Delivery (COD) handling.</p>
+          <ul class="service-feature-list">
+            <li><i class="fas fa-check-circle"></i> Fast same-day / next-day hub dispatch</li>
+            <li><i class="fas fa-check-circle"></i> Automated SMS & WhatsApp tracking links</li>
+            <li><i class="fas fa-check-circle"></i> Seamless COD reconciliation</li>
+          </ul>
+          <a href="b2c.html" class="btn btn-primary" style="margin-top: auto;">
+            Explore B2C Delivery <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. 3PL Warehousing -->
+      <div class="service-card-deep">
+        <img src="assets/service-img.jpg" alt="3PL Warehousing">
+        <div class="service-card-deep-body">
+          <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">Storage & Fulfillment</div>
+          <h3>3PL Smart Warehousing</h3>
+          <p>State-of-the-art warehousing with automated inventory barcode management, pick-pack-ship operations, and
+            flexible pallet storage options.</p>
+          <ul class="service-feature-list">
+            <li><i class="fas fa-check-circle"></i> Cloud-connected inventory tracking</li>
+            <li><i class="fas fa-check-circle"></i> 99.9% order pick & pack accuracy</li>
+            <li><i class="fas fa-check-circle"></i> Temperature-controlled & secure bays</li>
+          </ul>
+          <a href="3lp.html" class="btn btn-primary" style="margin-top: auto;">
+            Explore 3PL Warehousing <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAPABILITIES TABLE ==================== -->
+  <section class="section section-alt">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-table-list"></i> Service Comparison</div>
+      <h2>Service Tier Overview</h2>
+      <p>Compare our core service tiers to find the perfect operational fit for your business.</p>
+    </div>
+
+    <div class="comparison-section">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Service Type</th>
+            <th>Best For</th>
+            <th>Transit Speed</th>
+            <th>Tracking Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B2B Full Truckload (FTL)</strong></td>
+            <td>Heavy manufacturing & bulk inventory</td>
+            <td>Express Highway Transit</td>
+            <td>Real-Time GPS Fleet</td>
+          </tr>
+          <tr>
+            <td><strong>B2B Part-Truckload ( PTL)</strong></td>
+            <td>Scheduled distributor shipments</td>
+            <td>24-48 Hours Hub-to-Hub</td>
+            <td>Milestone Barcode Scan</td>
+          </tr>
+          <tr>
+            <td><strong>B2C Express Courier</strong></td>
+            <td>D2C orders & consumer goods</td>
+            <td>Same-Day / Next-Day</td>
+            <td>Live Doorstep GPS</td>
+          </tr>
+          <tr>
+            <td><strong>3PL Fulfillment & Storage</strong></td>
+            <td>E-commerce inventory & bulk storage</td>
+            <td>Instant Same-Day Dispatch</td>
+            <td>WMS Cloud Dashboard</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== OUR SERVICE PROCESS ==================== -->
+  <section class="section">
+    <div class="section-title-wrap">
+      <div class="badge-pill"><i class="fas fa-arrows-split-up-and-left"></i> Workflow Methodology</div>
+      <h2>Our Service Process</h2>
+      <p>How we deliver exceptional logistics solutions to our clients</p>
+    </div>
+
+    <div class="process-grid-5">
+      <div class="process-step-card">
+        <div class="process-step-badge">1</div>
+        <h3>Consultation</h3>
+        <p>We begin by understanding your unique logistics requirements and business objectives.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">2</div>
+        <h3>Planning</h3>
+        <p>Our experts develop a customized logistics strategy tailored to your specific needs.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">3</div>
+        <h3>Implementation</h3>
+        <p>We execute the logistics plan with precision, leveraging our extensive network and technology.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">4</div>
+        <h3>Monitoring</h3>
+        <p>Continuous tracking and monitoring ensure your shipments reach their destination safely and on time.</p>
+      </div>
+
+      <div class="process-step-card">
+        <div class="process-step-badge">5</div>
+        <h3>Optimization</h3>
+        <p>We analyze performance data and continuously optimize your logistics operations for maximum efficiency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col footer-about">
+        <h3
+          style="color: #ffffff; font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; font-family: var(--font-heading);">
+          Madneshwar <span style="color: var(--brand-teal-light);">Logistics</span>
+        </h3>
+        <p>
+          Madneshwar Logistics delivers innovative, tech-driven transport and freight management solutions designed to
+          scale Indian enterprises efficiently and sustainably.
+        </p>
+        <div class="social-bar">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="track.html"><i class="fas fa-chevron-right"></i> Track Consignment</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="contect.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="b2b.html"><i class="fas fa-chevron-right"></i> B2B Freight Logistics</a></li>
+          <li><a href="b2c.html"><i class="fas fa-chevron-right"></i> B2C Express Delivery</a></li>
+          <li><a href="3lp.html"><i class="fas fa-chevron-right"></i> 3PL Warehousing</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cold Chain Solutions</a></li>
+          <li><a href="service.html"><i class="fas fa-chevron-right"></i> Air Freight Forwarding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact-info">
+          <li>
+            <i class="fas fa-location-dot"></i>
+            <span>Delhi, India</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-volume"></i>
+            <span>+91 7678387423</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope-open-text"></i>
+            <span>sales@madneshwarlogistic.com</span>
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Madneshwar Logistics. All Rights Reserved. Transforming Logistics Across India.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917678387423" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/navbar.js"></script>
+</body>
+
+</html>

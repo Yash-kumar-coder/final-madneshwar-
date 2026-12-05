@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages & Quotes Center - Madneshwar Logistics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #003366;
+      border: 1.5px solid #d7dae1;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0, 51, 102, 0.04);
+    }
+
+    .btn-back:hover {
+      background: #003366;
+      color: #ffffff;
+      border-color: #003366;
+      transform: translateY(-2px);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1px solid #d7dae1;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .user-pill .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #003366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Header Banner */
+    .header-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .header-title h1 {
+      font-size: 1.85rem;
+      color: #0f254d;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title p {
+      color: #64748b;
+      font-size: 0.98rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary-action {
+      background: #008080;
+      color: #ffffff;
+      border-color: #008080;
+    }
+
+    .btn-primary-action:hover {
+      background: #006666;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .stat-icon.total {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .stat-icon.b2b {
+      background: #ccfbf1;
+      color: #0d9488;
+    }
+
+    .stat-icon.contact {
+      background: #ede9fe;
+      color: #7c3aed;
+    }
+
+    .stat-icon.new {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .stat-info h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .stat-info p {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Controls Bar: Search & Tabs */
+    .controls-bar {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active {
+      background: #003366;
+      color: #ffffff;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 280px;
+      flex-grow: 1;
+      max-width: 380px;
+    }
+
+    .search-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #008080;
+    }
+
+    /* Messages List & Cards */
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .message-card:hover {
+      border-color: #008080;
+      box-shadow: 0 8px 25px rgba(0, 128, 128, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .message-card.is-new {
+      border-left: 5px solid #008080;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .type-badge.b2b {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .type-badge.contact {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .time-badge {
+      font-size: 0.85rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-sender {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sender-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f254d;
+    }
+
+    .sender-contact {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #0284c7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-body-details {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border: 1px solid #edf2f7;
+    }
+
+    .b2b-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .spec-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .message-text {
+      color: #334155;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .status-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-card-action {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-card-action:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .btn-card-action.delete:hover {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+      border-color: #25d366;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1eb954;
+      color: #ffffff;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 60px 30px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .empty-icon {
+      font-size: 3.5rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.4rem;
+      color: #0f254d;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: #64748b;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0f254d;
+      color: #ffffff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-card {
+        padding: 20px;
+      }
+
+      .search-wrap {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <!-- Top Nav -->
+    <div class="top-nav">
+      <a href="hub.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back to Hub Dashboard
+      </a>
+      <div class="user-pill">
+        <div class="avatar">AD</div>
+        <span>Admin Workspace</span>
+      </div>
+    </div>
+
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-title">
+        <h1><i class="fas fa-comments" style="color: #008080;"></i> Messages & Quotes Center</h1>
+        <p>Real-time inbox for B2B freight tariff requests, website contact inquiries, and leads</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-action" id="btn-refresh" title="Refresh messages">
+          <i class="fas fa-arrows-rotate"></i> Refresh
+        </button>
+        <button class="btn-action" id="btn-export" title="Export to CSV">
+          <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon total"><i class="fas fa-inbox"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-total">0</h3>
+          <p>Total Inquiries</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon b2b"><i class="fas fa-truck-ramp-box"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-b2b">0</h3>
+          <p>B2B Freight Quotes</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon contact"><i class="fas fa-envelope"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-contact">0</h3>
+          <p>Contact Messages</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon new"><i class="fas fa-bell"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-new">0</h3>
+          <p>Unread / New</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Inquiries</button>
+        <button class="filter-tab" data-filter="b2b">B2B Quotes</button>
+        <button class="filter-tab" data-filter="contact">Contact Us</button>
+        <button class="filter-tab" data-filter="new">New (Unread)</button>
+      </div>
+      <div class="search-wrap">
+        <i class="fas fa-magnifying-glass"></i>
+        <input type="text" id="search-input" class="search-input"
+          placeholder="Search by name, company, route, cargo...">
+      </div>
+    </div>
+
+    <!-- Messages List -->
+    <div id="messages-container" class="messages-list">
+      <div class="empty-state">
+        <div class="empty-icon"><i class="fas fa-spinner fa-spin"></i></div>
+        <h3>Loading Inquiries...</h3>
+        <p>Connecting to Firebase database</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { checkAuth } from './firebase/auth.js';
+    import { getAllInquiries, deleteInquiryData, updateInquiryStatus } from './firebase/db.js';
+
+    // Verify admin authentication
+    checkAuth(
+      (user) => { },
+      () => { window.location.href = 'index.html'; }
+    );
+
+    let allInquiries = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    const container = document.getElementById('messages-container');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    async function loadInquiries() {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fas fa-spinner fa-spin"></i></div>
+          <h3>Refreshing Inquiries...</h3>
+        </div>
+      `;
+      const res = await getAllInquiries();
+      if (res.success) {
+        allInquiries = res.data || [];
+        updateStats();
+        renderInquiries();
+      } else {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-triangle-exclamation" style="color: #ef4444;"></i></div>
+            <h3>Error Loading Messages</h3>
+            <p>${res.error || 'Failed to connect to database'}</p>
+          </div>
+        `;
+      }
+    }
+
+    function updateStats() {
+      const total = allInquiries.length;
+      const b2b = allInquiries.filter(i => (i.type || '').toLowerCase().includes('b2b') || i.serviceMode || i.origin).length;
+      const contact = total - b2b;
+      const unread = allInquiries.filter(i => (i.status || 'New') === 'New').length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-b2b').textContent = b2b;
+      document.getElementById('stat-contact').textContent = contact;
+      document.getElementById('stat-new').textContent = unread;
+    }
+
+    function renderInquiries() {
+      let filtered = allInquiries;
+
+      // Filter by type tab
+      if (currentFilter === 'b2b') {
+        filtered = filtered.filter(i => (i.type || '').toLowerCase().includes('b2b') || i.serviceMode || i.origin);
+      } else if (currentFilter === 'contact') {
+        filtered = filtered.filter(i => !(i.type || '').toLowerCase().includes('b2b') && !i.serviceMode && !i.origin);
+      } else if (currentFilter === 'new') {
+        filtered = filtered.filter(i => (i.status || 'New') === 'New');
+      }
+
+      // Filter by search query
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(i => {
+          return (
+            (i.name && i.name.toLowerCase().includes(q)) ||
+            (i.company && i.company.toLowerCase().includes(q)) ||
+            (i.contact && i.contact.toLowerCase().includes(q)) ||
+            (i.origin && i.origin.toLowerCase().includes(q)) ||
+            (i.destination && i.destination.toLowerCase().includes(q)) ||
+            (i.cargo && i.cargo.toLowerCase().includes(q)) ||
+            (i.message && i.message.toLowerCase().includes(q))
+          );
+        });
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+            <h3>No Inquiries Found</h3>
+            <p>When clients submit a B2B Freight Quote or Contact Message on the website, they will appear here instantly.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isB2B = (item.type || '').toLowerCase().includes('b2b') || item.origin || item.serviceMode;
+        const typeBadgeClass = isB2B ? 'b2b' : 'contact';
+        const typeBadgeText = isB2B ? '<i class="fas fa-truck-ramp-box"></i> B2B Freight Quote' : '<i class="fas fa-envelope"></i> Contact Inquiry';
+        const status = item.status || 'New';
+        const isNewClass = status === 'New' ? 'is-new' : '';
+        const dateStr = item.createdTimeStr || (item.createdAt ? new Date(item.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'Recent');
+
+        // Clean phone for whatsapp
+        const phoneMatch = (item.contact || item.phone || '').replace(/\D/g, '');
+        const waNumber = phoneMatch.length >= 10 ? (phoneMatch.length === 10 ? '91' + phoneMatch : phoneMatch) : '';
+
+        return `
+          <div class="message-card ${isNewClass}" data-id="${item.id}">
+            <div class="card-top">
+              <div class="type-badge ${typeBadgeClass}">${typeBadgeText}</div>
+              <div class="time-badge"><i class="fas fa-clock"></i> ${dateStr}</div>
+            </div>
+
+            <div class="card-sender">
+              <div class="sender-name">${item.company ? `${item.company} <span style="font-size:0.9rem; font-weight:normal; color:#64748b;">(${item.name || 'Client'})</span>` : (item.name || 'Inquiry Contact')}</div>
+              <div class="sender-contact">
+                ${item.phone ? `<a href="tel:${item.phone}" class="contact-link"><i class="fas fa-phone"></i> ${item.phone}</a>` : ''}
+                ${item.email ? `<a href="mailto:${item.email}" class="contact-link"><i class="fas fa-envelope"></i> ${item.email}</a>` : ''}
+                ${item.contact && !item.phone && !item.email ? `<span class="contact-link"><i class="fas fa-address-card"></i> ${item.contact}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="card-body-details">
+              ${isB2B ? `
+                <div class="b2b-specs">
+                  <div class="spec-item">
+                    <span class="spec-label">Route</span>
+                    <span class="spec-val" style="color: #008080;"><i class="fas fa-route"></i> ${item.origin || 'N/A'} ➔ ${item.destination || 'N/A'}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">Cargo Specification</span>
+                    <span class="spec-val"><i class="fas fa-box"></i> ${item.cargo || 'General Cargo'}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">Service Mode</span>
+                    <span class="spec-val"><i class="fas fa-truck"></i> ${item.serviceMode || 'FTL'}</span>
+                  </div>
+                </div>
+              ` : `
+                <div class="spec-item" style="margin-bottom: 6px;">
+                  <span class="spec-label">Service Category: <strong>${item.service || 'General Inquiry'}</strong></span>
+                </div>
+                <p class="message-text">"${item.message || 'No additional details provided.'}"</p>
+              `}
+            </div>
+
+            <div class="card-actions">
+              <div>
+                <label style="font-size: 0.8rem; font-weight: 700; color: #64748b; margin-right: 8px;">Status:</label>
+                <select class="status-select" onchange="window.handleStatusChange('${item.id}', this.value)">
+                  <option value="New" ${status === 'New' ? 'selected' : ''}>🟡 New (Unread)</option>
+                  <option value="Contacted" ${status === 'Contacted' ? 'selected' : ''}>🔵 Contacted</option>
+                  <option value="Resolved" ${status === 'Resolved' ? 'selected' : ''}>🟢 Resolved</option>
+                </select>
+              </div>
+
+              <div class="action-btn-group">
+                ${waNumber ? `
+                  <a href="https://wa.me/${waNumber}" target="_blank" class="btn-card-action btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                  </a>
+                ` : ''}
+                <button class="btn-card-action delete" onclick="window.handleDelete('${item.id}')">
+                  <i class="fas fa-trash-can"></i> Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Global handlers for card actions
+    window.handleStatusChange = async (id, newStatus) => {
+      await updateInquiryStatus(id, newStatus);
+      const item = allInquiries.find(i => i.id === id);
+      if (item) item.status = newStatus;
+      updateStats();
+      renderInquiries();
+      showToast(`Status updated to "${newStatus}"`);
+    };
+
+    window.handleDelete = async (id) => {
+      if (confirm('Are you sure you want to delete this inquiry record?')) {
+        await deleteInquiryData(id);
+        allInquiries = allInquiries.filter(i => i.id !== id);
+        updateStats();
+        renderInquiries();
+        showToast('Inquiry record deleted successfully');
+      }
+    };
+
+    // Filter tabs listener
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderInquiries();
+      });
+    });
+
+    // Search input listener
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderInquiries();
+    });
+
+    // Refresh button
+    document.getElementById('btn-refresh').addEventListener('click', () => {
+      loadInquiries();
+      showToast('Inbox refreshed');
+    });
+
+    // Export CSV
+    document.getElementById('btn-export').addEventListener('click', () => {
+      if (allInquiries.length === 0) {
+        alert('No data to export!');
+        return;
+      }
+
+      let csv = 'ID,Type,Sender / Company,Contact,Origin,Destination,Cargo,Service Mode,Message,Status,Date\n';
+      allInquiries.forEach(i => {
+        const row = [
+          `"${i.id || ''}"`,
+          `"${i.type || ''}"`,
+          `"${(i.company || i.name || '').replace(/"/g, '""')}"`,
+          `"${(i.contact || i.phone || i.email || '').replace(/"/g, '""')}"`,
+          `"${(i.origin || '').replace(/"/g, '""')}"`,
+          `"${(i.destination || '').replace(/"/g, '""')}"`,
+          `"${(i.cargo || '').replace(/"/g, '""')}"`,
+          `"${(i.serviceMode || i.service || '').replace(/"/g, '""')}"`,
+          `"${(i.message || '').replace(/"/g, '""')}"`,
+          `"${i.status || 'New'}"`,
+          `"${i.createdTimeStr || i.createdAt || ''}"`
+        ];
+        csv += row.join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `madneshwar_inquiries_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial Load
+    loadInquiries();
+  </script>
+</body>
+
+</html>
