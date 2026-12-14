@@ -285,6 +285,9 @@ export async function addTrackingUpdate(shipmentId, { status, location, note, ev
     if (!location || !location.trim()) {
       return { success: false, error: 'Please enter the current location.' };
     }
+    const normalizedTime = eventTime
+      ? (/[zZ]|[+-]\d{2}:?\d{2}$/.test(eventTime) ? eventTime : `${eventTime}+05:30`)
+      : null;
     const { data, error } = await client
       .from('tracking_updates')
       .insert([{
@@ -292,7 +295,7 @@ export async function addTrackingUpdate(shipmentId, { status, location, note, ev
         status: status || 'In Transit',
         location: location.trim(),
         note: note ? note.trim() : null,
-        event_time: eventTime ? new Date(eventTime).toISOString() : new Date().toISOString()
+        event_time: normalizedTime ? new Date(normalizedTime).toISOString() : new Date().toISOString()
       }])
       .select()
       .single();

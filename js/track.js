@@ -217,7 +217,8 @@ function renderResult(data) {
   const toCity = formatPlace(data.to_city || data.destination || '—');
   const curLoc = formatPlace(data.current_location || fromCity);
   const norm = (v) => String(v || '').trim().toLowerCase();
-  const hideNowMarker = cfg.progress === 0 || norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
+  const matchesEndpoint = norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
+  const hideNowDot = cfg.progress === 0 || matchesEndpoint;
 
   result.classList.toggle('is-delivered', cfg.delivered);
   result.classList.toggle('is-cancelled', !!cfg.cancelled);
@@ -228,18 +229,20 @@ function renderResult(data) {
   el('lNow').textContent = curLoc;
   el('lEnd').textContent = toCity;
 
-  // Position dot & label for current progress (hide mid-marker when at origin or destination)
+  // Position dot & label for current progress; always show current-location label when distinct from endpoints
   const dotNow = document.querySelector('.t-dot.now');
   const lblNow = document.querySelector('.track-labels .l-now');
   const ring = document.querySelector('.arrival-ring');
-  const pct = `${Math.round(cfg.progress * 100)}%`;
+  const pctNum = Math.round(cfg.progress * 100);
+  const pct = `${pctNum}%`;
+  const labelPct = `${Math.min(80, Math.max(26, pctNum))}%`;
   if (dotNow) {
     dotNow.style.left = pct;
-    dotNow.style.display = hideNowMarker ? 'none' : '';
+    dotNow.style.display = hideNowDot ? 'none' : '';
   }
   if (lblNow) {
-    lblNow.style.left = pct;
-    lblNow.style.display = hideNowMarker ? 'none' : '';
+    lblNow.style.left = labelPct;
+    lblNow.style.display = matchesEndpoint ? 'none' : '';
   }
   if (ring) {
     ring.style.left = pct;
