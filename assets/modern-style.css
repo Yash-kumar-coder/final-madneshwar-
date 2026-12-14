@@ -1802,7 +1802,7 @@ img {
   }
 
   .subpage-hero-media {
-    position: relative;
+    position: static;
     right: auto;
     top: auto;
     transform: none;
