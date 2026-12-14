@@ -51,13 +51,8 @@
     max-width:1080px;margin:0 auto;padding:16px 32px;
     display:flex;align-items:center;gap:20px;
   }
-  .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
-  .brand-mark{
-    width:44px;height:44px;flex:0 0 44px;border-radius:13px;
-    background:var(--orange);color:#fff;display:grid;place-items:center;
-    font-family:"Newsreader",Georgia,serif;font-size:27px;font-weight:500;line-height:1;
-    padding-bottom:3px;
-  }
+  .brand{display:flex;align-items:center;text-decoration:none}
+  .brand-logo-img{height:44px;width:auto;object-fit:contain;display:block}
   .brand-name{font-size:17.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.15}
   .brand-sub{font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--faint);margin-top:3px}
   .site-nav{display:flex;align-items:center;gap:6px;margin-left:auto}
@@ -298,11 +293,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html" aria-label="Madneshwar Logistics">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span>
-        <span class="brand-name">Madneshwar</span>
-        <span class="brand-sub" style="display:block">LOGISTICS</span>
-      </span>
+      <img class="brand-logo-img" src="assets/logo-only.png" alt="Madneshwar Logistics">
     </a>
     <nav class="site-nav" aria-label="Website">
       <a href="index.html">Home</a>

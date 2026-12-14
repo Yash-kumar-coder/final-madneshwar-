@@ -266,7 +266,7 @@ img {
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: #FAF8F4;
+  background: #F5F1EA;
   border: 1px solid #E7E2D9;
   display: flex;
   align-items: center;
@@ -1155,7 +1155,7 @@ img {
   max-width: 1300px;
   height: 330px;
   margin: 0 auto;
-  background: #FAF8F4;
+  background: #F5F1EA;
   border-radius: 26px;
   overflow: hidden;
   border: 1px solid #E7E2D9;
@@ -1196,6 +1196,7 @@ img {
   max-width: none;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 
 .subpage-hero h1 {
@@ -1815,8 +1816,8 @@ img {
     display: flex;
     justify-content: center;
     align-items: center;
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: radial-gradient(ellipse 86% 84% at 52% 50%, #000 56%, transparent 98%);
+    mask-image: radial-gradient(ellipse 86% 84% at 52% 50%, #000 56%, transparent 98%);
   }
 
   .subpage-hero-media--compact {
