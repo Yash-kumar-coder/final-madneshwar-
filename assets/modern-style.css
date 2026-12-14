@@ -1784,9 +1784,67 @@ img {
 }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .section {
+    padding: 40px 18px;
+  }
+
+  .section-title-wrap {
+    margin: 0 auto 28px;
+  }
+
+  .section-title-wrap h2 {
+    font-size: 1.65rem;
+    line-height: 1.22;
+  }
+
+  .section-title-wrap p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+
+  .service-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .core-service-card {
+    padding: 24px 20px 22px;
+  }
+
+  .core-service-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .service-png-wrap {
+    height: 110px;
+    margin-bottom: 8px;
+  }
+
+  .service-png-icon {
+    height: 100px;
+  }
+
+  .whatsapp-float {
+    width: 48px;
+    height: 48px;
+    bottom: 16px;
+    right: 16px;
+    font-size: 1.45rem;
+  }
+
   .header-container {
     padding: 0 1rem;
-    height: 68px;
+    height: 64px;
     gap: 8px;
   }
 
@@ -1816,17 +1874,18 @@ img {
   }
 
   .subpage-hero {
-    padding: 16px 16px 12px;
+    padding: 14px 14px 10px;
   }
 
   .subpage-hero-content {
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: auto;
     border-radius: 20px;
   }
 
   .subpage-hero-text {
-    padding: 24px 22px 10px;
+    padding: 22px 20px 8px;
     max-width: none;
   }
 
@@ -1836,8 +1895,8 @@ img {
     top: auto;
     transform: none;
     width: 100%;
-    height: 160px;
-    padding: 0 16px 18px;
+    height: 150px;
+    padding: 0 16px 16px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1846,7 +1905,7 @@ img {
   }
 
   .subpage-hero-media--compact {
-    height: 140px;
+    height: 132px;
     right: auto;
   }
 
@@ -1859,18 +1918,32 @@ img {
   }
 
   .subpage-hero h1 {
-    font-size: 1.85rem;
+    font-size: 1.9rem;
+    line-height: 1.18;
   }
 
   .subpage-hero p {
-    font-size: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .site-footer {
+    padding: 40px 18px 24px;
   }
 
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+
+  .footer-about,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
   }
 
   .footer-bottom {
+    padding-top: 18px;
+    font-size: 0.84rem;
     flex-direction: column;
     text-align: center;
   }

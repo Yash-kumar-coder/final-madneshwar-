@@ -112,8 +112,15 @@
       }
     }
 
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
     @media (max-width: 640px) {
-      .b2b-feature-grid {
+      .b2b-feature-grid,
+      .form-row-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -313,7 +320,7 @@
     <div style="max-width: 800px; margin: 0 auto;">
       <div class="b2b-form-card">
         <form id="b2b-quote-form">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-row-2">
             <div class="form-group-modern">
               <label>Origin Hub / City</label>
               <input type="text" name="origin" class="form-control-modern" placeholder="e.g. Delhi NCR" required>
@@ -324,7 +331,7 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-row-2">
             <div class="form-group-modern">
               <label>Cargo Type / Weight (Tons)</label>
               <input type="text" name="cargo" class="form-control-modern" placeholder="e.g. Industrial Steel / 15 Tons"
@@ -340,7 +347,7 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-row-2">
             <div class="form-group-modern">
               <label>Company Name</label>
               <input type="text" name="company" class="form-control-modern" placeholder="e.g. Acme Corp" required>
