@@ -57,6 +57,18 @@ export function onAuthStateChange(cb) {
   return supabase.auth.onAuthStateChange(cb);
 }
 
+export async function resetAdminPassword(email) {
+  try {
+    const client = ensureClient();
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await client.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 // ============================================================================
 // SHIPMENTS
 // ============================================================================
@@ -286,6 +298,17 @@ export async function addTrackingUpdate(shipmentId, { status, location, note, ev
       .single();
     if (error) return { success: false, error: error.message };
     return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function deleteTrackingUpdate(updateId) {
+  try {
+    const client = ensureClient();
+    const { error } = await client.from('tracking_updates').delete().eq('id', updateId);
+    if (error) return { success: false, error: error.message };
+    return { success: true };
   } catch (err) {
     return { success: false, error: err.message };
   }

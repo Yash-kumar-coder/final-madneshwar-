@@ -377,8 +377,21 @@
   .timeline li:last-child:before{display:none}
   .timeline li:after{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #C9C0B1}
   .timeline li:first-child:after{border-color:var(--orange);background:var(--orange)}
+  .tl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .tl-status{font-size:15px;font-weight:800;color:var(--navy)}
+  .tl-del-btn{border:0;background:none;color:#9A2B14;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer}
+  .tl-del-btn:hover{background:#FFF0E4}
   .tl-meta{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .tl-note{font-size:13px;color:var(--ink);margin-top:4px}
+  .pod-head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .link-btn{background:none;border:0;color:var(--navy);font-size:13.5px;font-weight:700;text-align:center;padding:6px;text-decoration:underline;cursor:pointer}
+  .info-ok{color:var(--green);font-size:13px;font-weight:800;text-align:center}
+  @media print{
+    .sidebar,.bottom-nav,.back-btn,.head-actions .btn,[aria-label="Quick Status Update"],.upload,.pod-actions,.form-foot,.tl-del-btn,.toast,.confirm-modal{display:none !important}
+    .main{margin-left:0 !important;padding:0 !important}
+    body{background:#fff !important;padding-bottom:0 !important}
+    .plain-panel{border-color:#ddd !important;break-inside:avoid}
+  }
   .msg-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:22px;align-items:start}
   .msg-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:22px;padding:8px 28px 12px}
   .msg-row-item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line-soft)}
@@ -639,6 +652,7 @@
         <h1 id="detailTitle">DEMO-1048</h1>
         <div class="head-actions"><span class="status transit" id="detailStatus"><i></i>In Transit</span>
         <button class="btn" type="button" id="copyDetail">Copy Tracking Link</button>
+        <button class="btn" type="button" id="printDetailBtn">Print</button>
         <button class="btn danger" type="button" id="deleteDetailBtn">Delete Shipment</button></div>
       </div>
 
@@ -654,6 +668,7 @@
         <div class="form-grid">
           <div class="field"><label for="u-location">Current Location</label><input id="u-location" autocomplete="off"></div>
           <div class="field"><label for="u-datetime">Date &amp; Time</label><input id="u-datetime" type="datetime-local"></div>
+          <div class="field full"><label for="u-note">Note (optional)</label><input id="u-note" placeholder="e.g. Crossed toll plaza, loaded on vehicle" autocomplete="off"></div>
         </div>
         <div class="form-foot"><button class="btn orange" type="button" id="saveUpdate">Save Update</button></div>
       </section>
@@ -662,7 +677,10 @@
         <h2>Proof of Delivery (POD)</h2>
         <div class="pod-row">
           <span class="status pending" id="d-podStatus"><i></i>POD not uploaded yet</span>
-          <a class="btn" id="d-podLink" target="_blank" rel="noopener noreferrer" hidden>View / Download POD</a>
+          <div class="pod-head-actions">
+            <a class="btn" id="d-podLink" target="_blank" rel="noopener noreferrer" hidden>View / Download POD</a>
+            <button class="btn danger" type="button" id="removePodBtn" hidden>Remove POD</button>
+          </div>
         </div>
         <label class="upload" for="d-podFile">
           <input id="d-podFile" type="file" accept="image/*,.pdf">
@@ -755,7 +773,9 @@
       <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required></div>
       <span class="error" id="loginError" hidden></span>
+      <span class="info-ok" id="loginSuccess" hidden></span>
       <button class="btn orange big" id="loginBtn" type="submit">Log In</button>
+      <button class="link-btn" type="button" id="forgotPasswordBtn">Forgot password?</button>
     </form>
     <form class="login-form" id="setPasswordForm" hidden>
       <div class="field"><label for="new-password">New Password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required></div>

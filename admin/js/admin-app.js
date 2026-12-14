@@ -4,12 +4,14 @@
   logoutAdmin,
   updateAdminPassword,
   onAuthStateChange,
+  resetAdminPassword,
   getAllShipments,
   createShipment,
   updateShipment,
   deleteShipment,
   getTrackingUpdates,
   addTrackingUpdate,
+  deleteTrackingUpdate,
   uploadPodFile,
   getAllInquiries,
   updateInquiryStatus,
@@ -155,7 +157,7 @@ function renderDashboard() {
       (dFilter === 'pending' && st === 'Pending');
     if (!matchesFilter) return false;
     if (!q) return true;
-    const hay = [s.consignment_number, s.invoice_number, s.from_city, s.origin, s.to_city, s.destination, s.current_location, st].join(' ').toLowerCase();
+    const hay = [s.consignment_number, s.invoice_number, s.from_city, s.origin, s.to_city, s.destination, s.current_location, s.consignor, s.consignee, s.phone, st].join(' ').toLowerCase();
     return hay.includes(q);
   });
 
@@ -211,7 +213,7 @@ function renderShipments() {
   const q = ($('#shipSearch')?.value || '').trim().toLowerCase();
   const list = shipments.filter((s) => {
     const st = s.status || 'Pending';
-    const hay = [s.consignment_number, s.invoice_number, s.from_city, s.origin, s.to_city, s.destination, s.current_location, st].join(' ').toLowerCase();
+    const hay = [s.consignment_number, s.invoice_number, s.from_city, s.origin, s.to_city, s.destination, s.current_location, s.consignor, s.consignee, s.phone, st].join(' ').toLowerCase();
     return (sFilter === 'all' || st === sFilter) && (!q || hay.includes(q));
   });
 
@@ -251,13 +253,14 @@ function renderTimeline(events) {
     return;
   }
   ul.innerHTML = [...events].reverse().map((ev) =>
-    `<li><div class="tl-status">${escapeHtml(ev.status)}</div><div class="tl-meta">${escapeHtml(ev.location || '—')}<br>${escapeHtml(formatDateTime(ev.event_time))}</div></li>`
+    `<li><div class="tl-head"><div class="tl-status">${escapeHtml(ev.status)}</div><button class="tl-del-btn" type="button" data-del-tl="${escapeHtml(ev.id)}">Delete</button></div><div class="tl-meta">${escapeHtml(ev.location || '—')}<br>${escapeHtml(formatDateTime(ev.event_time))}</div>${ev.note ? `<div class="tl-note">${escapeHtml(ev.note)}</div>` : ''}</li>`
   ).join('');
 }
 
 function renderDetailsPod(podUrl) {
   const statusEl = $('#d-podStatus');
   const linkEl = $('#d-podLink');
+  const removeBtn = $('#removePodBtn');
   const fileEl = $('#d-podFile');
   const nameEl = $('#d-podName');
   if (statusEl) {
@@ -278,6 +281,7 @@ function renderDetailsPod(podUrl) {
       linkEl.hidden = true;
     }
   }
+  if (removeBtn) removeBtn.hidden = !podUrl;
   if (fileEl) fileEl.value = '';
   if (nameEl) nameEl.textContent = 'Photo or PDF';
 }
@@ -295,6 +299,7 @@ async function openDetails(consignmentNumber) {
   setPicked(found.status || 'Pending');
   $('#u-location').value = found.current_location || '';
   $('#u-datetime').value = nowLocal();
+  if ($('#u-note')) $('#u-note').value = '';
   renderDetailsPod(found.pod_url);
 
   $('#d-consignment').value = found.consignment_number || '';
@@ -384,18 +389,20 @@ function renderMessages() {
     <p class="msg-text">${escapeHtml(bodyText)}</p>
     <div class="success-actions" style="justify-content:flex-start;margin-top:0">
       ${m.phone ? `<a class="btn orange" href="tel:${escapeHtml(m.phone)}">Call</a>` : ''}
-      ${isNew ? '<button class="btn" type="button" id="msgRead">Mark Read</button>' : ''}
+      ${m.email ? `<a class="btn" href="mailto:${escapeHtml(m.email)}">Email</a>` : ''}
+      <button class="btn" type="button" id="msgRead">${isNew ? 'Mark Read' : 'Mark Unread'}</button>
       <button class="btn danger" type="button" id="msgDelete">${TRASH_SVG}<span>Delete</span></button>
     </div>
   `;
 
   $('#msgBack')?.addEventListener('click', () => $('#msgLayout').classList.remove('open'));
   $('#msgRead')?.addEventListener('click', async () => {
-    const res = await updateInquiryStatus(m.id, 'Resolved');
+    const nextStatus = isNew ? 'Resolved' : 'New';
+    const res = await updateInquiryStatus(m.id, nextStatus);
     if (res.success) {
-      m.status = 'Resolved';
+      m.status = nextStatus;
       renderMessages();
-      showToast('Marked as read');
+      showToast(nextStatus === 'Resolved' ? 'Marked as read' : 'Marked as unread');
     } else {
       showToast(res.error || 'Could not update message');
     }
@@ -413,6 +420,12 @@ function openDeleteConfirm(payload) {
   if (payload.type === 'shipment') {
     if (title) title.textContent = 'Delete this shipment?';
     if (sub) sub.textContent = `Shipment ${payload.item.consignment_number || ''} will be permanently deleted. This cannot be undone.`;
+  } else if (payload.type === 'pod') {
+    if (title) title.textContent = 'Remove POD file?';
+    if (sub) sub.textContent = `The uploaded POD file for ${payload.item.consignment_number || 'this shipment'} will be deleted.`;
+  } else if (payload.type === 'timeline') {
+    if (title) title.textContent = 'Delete this status update?';
+    if (sub) sub.textContent = 'This timeline entry will be permanently removed.';
   } else {
     if (title) title.textContent = 'Delete this message?';
     if (sub) sub.textContent = `Message from ${payload.item.company || payload.item.name || 'Client'} will be permanently deleted.`;
@@ -507,15 +520,20 @@ function bindEvents() {
     }
 
     const btn = $('#saveUpdate');
+    if (btn.disabled) return;
     btn.disabled = true;
+    btn.textContent = 'Saving...';
     const res = await addTrackingUpdate(currentShipment.id, {
       status: pickedStatus,
       location: loc,
+      note: $('#u-note')?.value.trim() || null,
       eventTime: dt
     });
     btn.disabled = false;
+    btn.textContent = 'Save Update';
 
     if (res.success) {
+      if ($('#u-note')) $('#u-note').value = '';
       currentShipment.status = pickedStatus;
       currentShipment.current_location = loc;
       const pill = $('#detailStatus');
@@ -555,9 +573,12 @@ function bindEvents() {
     };
 
     const btn = $('#saveDetails');
+    if (btn.disabled) return;
     btn.disabled = true;
+    btn.textContent = 'Saving...';
     const res = await updateShipment(currentShipment.id, updates);
     btn.disabled = false;
+    btn.textContent = 'Save Details';
 
     if (res.success) {
       Object.assign(currentShipment, res.data);
@@ -572,6 +593,19 @@ function bindEvents() {
 
   $('#copyDetail')?.addEventListener('click', () => {
     if (currentShipment) copyText(buildTrackingUrl(currentShipment.consignment_number), 'Tracking link copied');
+  });
+
+  $('#printDetailBtn')?.addEventListener('click', () => window.print());
+
+  $('#removePodBtn')?.addEventListener('click', () => {
+    if (currentShipment?.pod_url) openDeleteConfirm({ type: 'pod', item: currentShipment });
+  });
+
+  $('#timeline')?.addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-del-tl]');
+    if (!delBtn) return;
+    const id = delBtn.getAttribute('data-del-tl');
+    if (id) openDeleteConfirm({ type: 'timeline', item: { id } });
   });
 
   $('#deleteDetailBtn')?.addEventListener('click', () => {
@@ -740,6 +774,46 @@ function bindEvents() {
       return;
     }
 
+    if (payload.type === 'pod') {
+      const sh = payload.item;
+      const res = await updateShipment(sh.id, { pod_url: null });
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+
+      if (!res.success) {
+        showToast(res.error || 'Could not remove POD');
+        return;
+      }
+
+      sh.pod_url = null;
+      if (currentShipment && currentShipment.id === sh.id) currentShipment.pod_url = null;
+      closeDeleteConfirm();
+      renderDetailsPod(null);
+      renderDashboard();
+      renderShipments();
+      showToast(res.oldPodError ? `POD link cleared (storage cleanup failed: ${res.oldPodError})` : 'POD removed');
+      return;
+    }
+
+    if (payload.type === 'timeline') {
+      const res = await deleteTrackingUpdate(payload.item.id);
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+
+      if (!res.success) {
+        showToast(res.error || 'Could not delete update');
+        return;
+      }
+
+      closeDeleteConfirm();
+      if (currentShipment) {
+        const tlRes = await getTrackingUpdates(currentShipment.id);
+        renderTimeline(tlRes.success ? tlRes.data : []);
+      }
+      showToast('Status update deleted');
+      return;
+    }
+
     const target = payload.item;
     const res = await deleteInquiry(target.id);
     btn.disabled = false;
@@ -777,6 +851,36 @@ function bindEvents() {
       showPage('dashboard');
     } else {
       errEl.textContent = res.error || 'Wrong email or password';
+      errEl.hidden = false;
+    }
+  });
+
+  $('#forgotPasswordBtn')?.addEventListener('click', async () => {
+    const email = $('#login-email').value.trim();
+    const errEl = $('#loginError');
+    const okEl = $('#loginSuccess');
+    const btn = $('#forgotPasswordBtn');
+    errEl.hidden = true;
+    okEl.hidden = true;
+
+    if (!email) {
+      errEl.textContent = 'Enter your admin email above first';
+      errEl.hidden = false;
+      $('#login-email').focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending reset link...';
+    const res = await resetAdminPassword(email);
+    btn.disabled = false;
+    btn.textContent = 'Forgot password?';
+
+    if (res.success) {
+      okEl.textContent = 'Password reset link sent to your email.';
+      okEl.hidden = false;
+    } else {
+      errEl.textContent = res.error || 'Could not send reset email';
       errEl.hidden = false;
     }
   });
