@@ -9,6 +9,19 @@ function div(cls, text) {
   return n;
 }
 
+function formatPlace(val) {
+  const s = String(val || '').trim();
+  if (!s || s === '—') return '—';
+  return s.toLowerCase().replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
+function formatWeight(val) {
+  if (val === null || val === undefined) return '—';
+  const s = String(val).trim();
+  if (!s) return '—';
+  return /[a-z]/i.test(s) ? s : `${s} kg`;
+}
+
 const PROGRESS_MAP = {
   pending: { progress: 0.08, truckAnchor: 0.25, delivered: false },
   'picked up': { progress: 0.28, truckAnchor: 0.4, delivered: false },
@@ -200,9 +213,11 @@ function renderResult(data) {
   const result = el('result');
   const cfg = getMotionConfig(data.status);
 
-  const fromCity = data.from_city || data.origin || '—';
-  const toCity = data.to_city || data.destination || '—';
-  const curLoc = data.current_location || fromCity;
+  const fromCity = formatPlace(data.from_city || data.origin || '—');
+  const toCity = formatPlace(data.to_city || data.destination || '—');
+  const curLoc = formatPlace(data.current_location || fromCity);
+  const norm = (v) => String(v || '').trim().toLowerCase();
+  const hideNowMarker = norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
 
   result.classList.toggle('is-delivered', cfg.delivered);
   el('rStatus').textContent = data.status || 'Pending';
@@ -212,14 +227,23 @@ function renderResult(data) {
   el('lNow').textContent = curLoc;
   el('lEnd').textContent = toCity;
 
-  // Position dot & label for current progress
+  // Position dot & label for current progress (hide mid-marker when at origin or destination)
   const dotNow = document.querySelector('.t-dot.now');
   const lblNow = document.querySelector('.track-labels .l-now');
   const ring = document.querySelector('.arrival-ring');
   const pct = `${Math.round(cfg.progress * 100)}%`;
-  if (dotNow) dotNow.style.left = pct;
-  if (lblNow) lblNow.style.left = pct;
-  if (ring && !cfg.delivered) ring.style.left = pct;
+  if (dotNow) {
+    dotNow.style.left = pct;
+    dotNow.style.display = hideNowMarker ? 'none' : '';
+  }
+  if (lblNow) {
+    lblNow.style.left = pct;
+    lblNow.style.display = hideNowMarker ? 'none' : '';
+  }
+  if (ring) {
+    ring.style.left = pct;
+    ring.style.display = cfg.delivered ? 'none' : '';
+  }
 
   // Details grid: Consignment + Invoice + safe fields only (no Last Updated, no private fields)
   const details = el('rDetails');
@@ -230,7 +254,7 @@ function renderResult(data) {
     ['Current Location', curLoc],
     ['Expected Delivery', data.edd ? formatDate(data.edd) : '—'],
     ['Packages', data.package_count != null ? String(data.package_count) : '—'],
-    ['Weight', data.chargeable_weight || '—']
+    ['Weight', formatWeight(data.chargeable_weight)]
   ];
   pairs.forEach(([label, value]) => {
     const cell = div('');
@@ -276,7 +300,7 @@ function renderResult(data) {
       head.appendChild(when);
       li.appendChild(dot);
       li.appendChild(head);
-      li.appendChild(div('tl-where', u.location || '—'));
+      li.appendChild(div('tl-where', formatPlace(u.location || '—')));
       timeline.appendChild(li);
     });
   }
