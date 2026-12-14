@@ -256,6 +256,8 @@ function setPicked(s) {
   });
 }
 
+const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg>';
+
 function renderTimeline(events) {
   const ul = $('#timeline');
   if (!ul) return;
@@ -264,7 +266,7 @@ function renderTimeline(events) {
     return;
   }
   ul.innerHTML = [...events].reverse().map((ev) =>
-    `<li><div class="tl-head"><div class="tl-status">${escapeHtml(ev.status)}</div><button class="tl-del-btn" type="button" data-del-tl="${escapeHtml(ev.id)}">Delete</button></div><div class="tl-meta">${escapeHtml(ev.location || '—')}<br>${escapeHtml(formatDateTime(ev.event_time))}</div>${ev.note ? `<div class="tl-note">${escapeHtml(ev.note)}</div>` : ''}</li>`
+    `<li><div class="tl-head"><div class="tl-status">${escapeHtml(ev.status)}</div><button class="tl-del-btn" type="button" data-del-tl="${escapeHtml(ev.id)}" aria-label="Delete status update">${TRASH_SVG}<span>Delete</span></button></div><div class="tl-meta">${escapeHtml(ev.location || '—')}<br>${escapeHtml(formatDateTime(ev.event_time))}</div>${ev.note ? `<div class="tl-note">${escapeHtml(ev.note)}</div>` : ''}</li>`
   ).join('');
 }
 
