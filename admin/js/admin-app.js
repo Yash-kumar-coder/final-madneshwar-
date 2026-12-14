@@ -893,7 +893,8 @@ function bindEvents() {
     }
 
     if (payload.type === 'timeline') {
-      const res = await deleteTrackingUpdate(payload.item.id);
+      const originCity = currentShipment ? (currentShipment.from_city || currentShipment.origin || null) : null;
+      const res = await deleteTrackingUpdate(payload.item.id, currentShipment?.id, originCity);
       btn.disabled = false;
       btn.textContent = 'Delete';
 
@@ -904,10 +905,22 @@ function bindEvents() {
 
       closeDeleteConfirm();
       if (currentShipment) {
+        if (res.shipment) {
+          Object.assign(currentShipment, res.shipment);
+          const pill = $('#detailStatus');
+          if (pill) {
+            pill.className = `status ${statusClass(currentShipment.status)}`;
+            pill.innerHTML = `<i></i>${escapeHtml(currentShipment.status || 'Pending')}`;
+          }
+          setPicked(currentShipment.status || 'Pending');
+          if ($('#u-location')) $('#u-location').value = currentShipment.current_location || '';
+        }
         const tlRes = await getTrackingUpdates(currentShipment.id);
         renderTimeline(tlRes.success ? tlRes.data : []);
+        renderDashboard();
+        renderShipments();
       }
-      showToast('Status update deleted');
+      showToast(res.syncError ? `Update deleted (shipment sync failed: ${res.syncError})` : 'Status update deleted');
       return;
     }
 

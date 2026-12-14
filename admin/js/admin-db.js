@@ -331,12 +331,41 @@ export async function addTrackingUpdate(shipmentId, { status, location, note, ev
   }
 }
 
-export async function deleteTrackingUpdate(updateId) {
+export async function deleteTrackingUpdate(updateId, shipmentId, fallbackOrigin = null) {
   try {
     const client = ensureClient();
     const { error } = await client.from('tracking_updates').delete().eq('id', updateId);
     if (error) return { success: false, error: error.message };
-    return { success: true };
+
+    if (!shipmentId) return { success: true };
+
+    const { data: remaining, error: fetchErr } = await client
+      .from('tracking_updates')
+      .select('*')
+      .eq('shipment_id', shipmentId)
+      .order('event_time', { ascending: false })
+      .order('created_at', { ascending: false });
+
+    if (fetchErr) {
+      return { success: true, syncError: fetchErr.message };
+    }
+
+    const newest = remaining && remaining.length > 0 ? remaining[0] : null;
+    const nextStatus = newest ? newest.status : 'Pending';
+    const nextLocation = newest ? newest.location : (fallbackOrigin || 'Booking Office');
+
+    const { data: updatedShipment, error: updErr } = await client
+      .from('shipments')
+      .update({ status: nextStatus, current_location: nextLocation })
+      .eq('id', shipmentId)
+      .select()
+      .single();
+
+    return {
+      success: true,
+      shipment: updatedShipment || { id: shipmentId, status: nextStatus, current_location: nextLocation },
+      syncError: updErr ? updErr.message : null
+    };
   } catch (err) {
     return { success: false, error: err.message };
   }
