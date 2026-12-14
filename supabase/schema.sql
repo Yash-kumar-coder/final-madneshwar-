@@ -262,6 +262,13 @@ insert into storage.buckets (id, name, public)
 values ('pods', 'pods', true)
 on conflict (id) do nothing;
 
+drop policy if exists "Admin read pods" on storage.objects;
+create policy "Admin read pods"
+  on storage.objects
+  for select
+  to authenticated
+  using (bucket_id = 'pods');
+
 drop policy if exists "Admin upload pods" on storage.objects;
 create policy "Admin upload pods"
   on storage.objects

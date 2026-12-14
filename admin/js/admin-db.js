@@ -179,7 +179,7 @@ export async function createShipment(shipmentInput, initialLocation) {
 
 export function extractPodStoragePath(podUrl) {
   if (!podUrl || typeof podUrl !== 'string') return null;
-  const match = podUrl.match(/\/storage\/v1\/object\/(?:public|sign|authenticated)\/pods\/([^?#]+)/);
+  const match = podUrl.match(/\/storage\/v1\/(?:object|render\/image)\/(?:public|sign|authenticated)\/pods\/([^?#]+)/);
   if (!match || !match[1]) return null;
   try {
     return decodeURIComponent(match[1]);
@@ -192,10 +192,14 @@ async function removePodByUrl(client, podUrl) {
   const path = extractPodStoragePath(podUrl);
   if (!path || !client?.storage) return { removed: false, error: null };
   try {
-    const { error } = await client.storage.from('pods').remove([path]);
+    const { data, error } = await client.storage.from('pods').remove([path]);
     if (error) {
       console.error('POD storage removal failed:', error.message || error);
       return { removed: false, error: error.message || 'Storage remove failed' };
+    }
+    if (Array.isArray(data) && data.length === 0) {
+      console.error('POD storage removal returned 0 files (check storage.objects SELECT/DELETE RLS policies):', path);
+      return { removed: false, error: 'Storage policy blocked file deletion (run Admin read pods SQL)' };
     }
     return { removed: true, error: null };
   } catch (err) {

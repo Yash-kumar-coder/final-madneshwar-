@@ -309,7 +309,11 @@ async function openDetails(consignmentNumber) {
 
   setPicked(found.status || 'Pending');
   $('#u-location').value = found.current_location || '';
-  $('#u-datetime').value = nowLocal();
+  const dtEl = $('#u-datetime');
+  if (dtEl) {
+    dtEl.value = nowLocal();
+    dtEl.dataset.edited = '0';
+  }
   if ($('#u-note')) $('#u-note').value = '';
   renderDetailsPod(found.pod_url);
 
@@ -324,6 +328,7 @@ async function openDetails(consignmentNumber) {
   $('#d-consignor').value = found.consignor || '';
   $('#d-consignee').value = found.consignee || '';
   $('#d-phone').value = found.phone || '';
+  if ($('#d-value')) $('#d-value').value = found.shipment_value || '';
 
   showPage('details');
 
@@ -564,6 +569,11 @@ function bindEvents() {
     if (res.success) {
       setPicked(statusToSave);
       if ($('#u-note')) $('#u-note').value = '';
+      const dtEl = $('#u-datetime');
+      if (dtEl) {
+        dtEl.value = nowLocal();
+        dtEl.dataset.edited = '0';
+      }
       currentShipment.status = statusToSave;
       currentShipment.current_location = loc;
       const pill = $('#detailStatus');
@@ -579,10 +589,18 @@ function bindEvents() {
     }
   }
 
+  $('#u-datetime')?.addEventListener('input', function () {
+    this.dataset.edited = '1';
+  });
+
   $('#saveUpdate')?.addEventListener('click', async () => {
     if (!currentShipment || isSavingUpdate) return;
     const loc = $('#u-location').value.trim();
-    const dt = $('#u-datetime').value;
+    const dtEl = $('#u-datetime');
+    if (dtEl && dtEl.dataset.edited !== '1') {
+      dtEl.value = nowLocal();
+    }
+    const dt = dtEl ? dtEl.value : nowLocal();
     if (!loc) {
       showToast('Please enter the current location');
       $('#u-location').focus();
@@ -646,7 +664,8 @@ function bindEvents() {
       chargeable_weight: $('#d-weight').value.trim() || null,
       consignor: $('#d-consignor').value.trim() || null,
       consignee: $('#d-consignee').value.trim() || null,
-      phone: $('#d-phone').value.trim() || null
+      phone: $('#d-phone').value.trim() || null,
+      shipment_value: $('#d-value')?.value.trim() || null
     };
 
     const btn = $('#saveDetails');
@@ -778,6 +797,7 @@ function bindEvents() {
       consignor: $('#f-consignor').value.trim(),
       consignee: $('#f-consignee').value.trim(),
       phone: $('#f-phone').value.trim(),
+      shipment_value: $('#f-value')?.value.trim() || '',
       pod_url: podUrl
     });
 
@@ -786,11 +806,9 @@ function bindEvents() {
 
     if (res.success) {
       await loadData();
-      $('#savedConsignment').textContent = res.data.consignment_number;
-      $('#savedLink').textContent = buildTrackingUrl(res.data.consignment_number);
-      $('#addForm').hidden = true;
-      $('#addSuccess').hidden = false;
-      window.scrollTo(0, 0);
+      resetAdd();
+      showToast('Shipment saved');
+      openDetails(res.data.consignment_number);
     } else {
       $('#consignmentError').textContent = res.error || 'Could not save shipment';
       $('#consignmentError').hidden = false;

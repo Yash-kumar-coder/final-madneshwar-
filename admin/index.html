@@ -533,7 +533,7 @@
     <div class="topbar">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="Search consignment, invoice or city" aria-label="Search consignment, invoice or city" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search consignment, invoice, city, name or phone" aria-label="Search consignment, invoice, city, name or phone" autocomplete="off">
       </label>
       <button class="add-btn" type="button" data-go="add"><span class="plus">+</span> Add Shipment</button>
     </div>
@@ -592,12 +592,13 @@
       <div class="toolbar">
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>
-          <input id="shipSearch" type="search" placeholder="Search consignment, invoice or city" aria-label="Search consignment, invoice or city" autocomplete="off">
+          <input id="shipSearch" type="search" placeholder="Search consignment, invoice, city, name or phone" aria-label="Search consignment, invoice, city, name or phone" autocomplete="off">
         </label>
       </div>
       <div class="filters" role="group" aria-label="Status" id="shipFilters">
         <button class="chip active" type="button" data-sfilter="all">All</button>
         <button class="chip" type="button" data-sfilter="Pending">Pending</button>
+        <button class="chip" type="button" data-sfilter="Picked Up">Picked Up</button>
         <button class="chip" type="button" data-sfilter="In Transit">In Transit</button>
         <button class="chip" type="button" data-sfilter="Out for Delivery">Out for Delivery</button>
         <button class="chip" type="button" data-sfilter="Delivered">Delivered</button>
@@ -625,6 +626,7 @@
             <div class="field"><label for="f-consignor">Consignor</label><input id="f-consignor" autocomplete="off"></div>
             <div class="field"><label for="f-consignee">Consignee</label><input id="f-consignee" autocomplete="off"></div>
             <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="off"></div>
+            <div class="field"><label for="f-value">Value (Rs.)</label><input id="f-value" placeholder="e.g. 50000" autocomplete="off"></div>
             <div class="field full"><label>POD</label>
               <label class="upload"><strong>Upload POD</strong><span id="podName">Photo or PDF</span><input id="f-pod" type="file" accept="image/*,.pdf"></label>
             </div>
@@ -660,6 +662,7 @@
         <h2>Quick Status Update</h2>
         <div class="status-pills" id="statusPills" role="group" aria-label="Status">
           <button class="status-pill" type="button" data-value="Pending">Pending</button>
+          <button class="status-pill" type="button" data-value="Picked Up">Picked Up</button>
           <button class="status-pill" type="button" data-value="In Transit">In Transit</button>
           <button class="status-pill" type="button" data-value="Out for Delivery">Out for Delivery</button>
           <button class="status-pill" type="button" data-value="Delivered">Delivered</button>
@@ -707,6 +710,7 @@
             <div class="field"><label for="d-consignor">Consignor</label><input id="d-consignor"></div>
             <div class="field"><label for="d-consignee">Consignee</label><input id="d-consignee"></div>
             <div class="field"><label for="d-phone">Phone</label><input id="d-phone" type="tel"></div>
+            <div class="field"><label for="d-value">Value (Rs.)</label><input id="d-value" placeholder="e.g. 50000"></div>
           </div>
           <div class="form-foot"><button class="btn navy" type="button" id="saveDetails">Save Details</button></div>
         </section>
