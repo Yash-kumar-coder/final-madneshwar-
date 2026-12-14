@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,7 +7,7 @@
   <title>Track Shipment | Madneshwar Logistics</title>
   <meta name="description"
     content="Live online tracking for Madneshwar Logistics consignments, dockets, and freight shipments across India.">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/logo-only.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/modern-style.css">
@@ -131,7 +131,7 @@
   <header class="site-header" id="navbar">
     <div class="header-container">
       <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
-        <img src="assets/logo.png" alt="Madneshwar Logistics">
+        <img src="assets/logo-only.png" alt="Madneshwar Logistics">
       </a>
 
       <nav class="nav-capsule-wrapper" id="navMenu">
@@ -146,19 +146,19 @@
             <ul class="dropdown-menu">
               <li>
                 <a href="b2b.html">
-                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-b2b.webp" alt="" width="24" height="24"></span>
                   B2B Logistics
                 </a>
               </li>
               <li>
                 <a href="b2c.html">
-                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-b2c.webp" alt="" width="24" height="24"></span>
                   B2C E-commerce
                 </a>
               </li>
               <li>
                 <a href="3lp.html">
-                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-3pl.webp" alt="" width="24" height="24"></span>
                   3PL Warehousing
                 </a>
               </li>
@@ -197,46 +197,48 @@
   </header>
 
   <!-- ==================== SUBPAGE HERO ==================== -->
-  <section class="subpage-hero"
-    style="background: linear-gradient(135deg, rgba(10, 25, 47, 0.9) 0%, rgba(0, 128, 128, 0.75) 100%), url('assets/track.jpg') center/cover no-repeat;">
+  <section class="subpage-hero">
     <div class="subpage-hero-content">
-      <div class="breadcrumbs">
+      <div class="subpage-hero-text">
+        <div class="breadcrumbs">
         <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i> <span>Track
           Shipment</span>
       </div>
-      <h1 style="margin-top: 15px;">Real-Time Shipment Tracking</h1>
-      <p>Select Consignment Number or Invoice Number to view live GPS milestones and delivery progress.</p>
+      <h1>Track Your Shipment</h1>
+      <p>Enter your Consignment Number or Invoice Number to view the latest status and updates.</p>
+      </div>
+      <div class="subpage-hero-media subpage-hero-media--compact">
+        <img src="assets/track-banner-3d.webp" alt="Track Your Shipment">
+      </div>
     </div>
   </section>
 
   <!-- ==================== TRACKING SECTION ==================== -->
   <section class="section">
     <div class="track-portal-card">
-      <div class="badge-pill" style="margin-bottom: 16px;"><i class="fas fa-satellite"></i> 24/7 Satellite Telematics
-      </div>
-      <h2 style="font-size: 2rem; margin-bottom: 10px;">Track Consignment</h2>
+      <h2 style="font-size: 2rem; margin-bottom: 10px;">Track Shipment</h2>
       <p style="color: var(--text-muted); font-size: 0.98rem; margin-bottom: 25px;">Search by Consignment Number or
-        Invoice Number instantly.</p>
+        Invoice Number.</p>
 
       <!-- Selection: Consignment Number vs Invoice Number -->
       <div class="track-type-selector">
         <button type="button" class="track-type-btn active" id="btn-type-consignment"
           onclick="setTrackType('consignment')">
-          <i class="fas fa-barcode"></i> Consignment Num
+          <i class="fas fa-barcode"></i> Consignment No.
         </button>
         <button type="button" class="track-type-btn" id="btn-type-invoice" onclick="setTrackType('invoice')">
-          <i class="fas fa-file-invoice"></i> Invoice Num
+          <i class="fas fa-file-invoice"></i> Invoice No.
         </button>
       </div>
 
       <form id="track-form" onsubmit="event.preventDefault(); trackShipment();">
         <div class="track-input-group">
-          <label class="track-input-label" id="track-input-label">Enter Consignment / Docket Number:</label>
-          <input type="text" id="trackNumber" class="track-portal-input" placeholder="e.g. 1010649188 or MDN-77821"
+          <label class="track-input-label" id="track-input-label" for="trackNumber">Enter Consignment Number:</label>
+          <input type="text" id="trackNumber" class="track-portal-input" placeholder="Enter consignment number"
             required autocomplete="off">
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1.05rem;">
-          <i class="fas fa-truck-fast"></i> Track Shipment Now
+          <i class="fas fa-search"></i> Track Shipment
         </button>
       </form>
     </div>
@@ -317,7 +319,7 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <script src="assets/navbar.js"></script>
+  <script defer src="assets/navbar.js"></script>
   <script>
     let currentTrackType = 'consignment';
 
@@ -331,13 +333,13 @@
       if (type === 'invoice') {
         btnInvoice.classList.add('active');
         btnConsignment.classList.remove('active');
-        label.textContent = 'Enter Invoice / Billing Number:';
-        input.placeholder = 'e.g. INV-2025-089 or 98421';
+        label.textContent = 'Enter Invoice Number:';
+        input.placeholder = 'Enter invoice number';
       } else {
         btnConsignment.classList.add('active');
         btnInvoice.classList.remove('active');
-        label.textContent = 'Enter Consignment / Docket Number:';
-        input.placeholder = 'e.g. 1010649188 or MDN-77821';
+        label.textContent = 'Enter Consignment Number:';
+        input.placeholder = 'Enter consignment number';
       }
       input.focus();
     }

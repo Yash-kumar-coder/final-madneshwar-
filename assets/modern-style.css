@@ -48,6 +48,13 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -125,9 +132,9 @@ img {
 }
 
 .brand-logo img {
-  height: 120px;
+  height: 52px;
   width: auto;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transform: translateY(0);
   transition: transform var(--trans-fast);
@@ -256,16 +263,25 @@ img {
 }
 
 .dropdown-menu li a .dropdown-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: rgba(0, 128, 128, 0.08);
-  color: var(--brand-teal);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #FAF8F4;
+  border: 1px solid #E7E2D9;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  flex-shrink: 0;
+  overflow: hidden;
   transition: var(--trans-fast);
+}
+
+.dropdown-menu li a .dropdown-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .dropdown-menu li a:hover {
@@ -275,8 +291,9 @@ img {
 }
 
 .dropdown-menu li a:hover .dropdown-icon {
-  background: var(--brand-teal);
-  color: #ffffff;
+  border-color: #E0B589;
+  transform: scale(1.06);
+  box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
 }
 
 /* 3. Right: Admin Portal Button & Actions */
@@ -794,9 +811,9 @@ img {
 }
 
 .partner-logo-img {
-  height: 24px;
+  height: 40px;
   width: auto;
-  max-width: 80px;
+  max-width: 140px;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
@@ -1127,70 +1144,109 @@ img {
    ========================================================================== */
 .subpage-hero {
   position: relative;
-  padding: 90px 5% 70px;
-  background: linear-gradient(135deg, rgba(10, 25, 47, 0.92) 0%, rgba(0, 128, 128, 0.75) 100%),
-              url('home-hero.jpg') center/cover no-repeat;
-  color: #ffffff;
-  text-align: center;
-  overflow: hidden;
-}
-
-.subpage-hero::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 40px;
-  background: linear-gradient(to top, var(--bg-main), transparent);
+  padding: 28px 5% 18px;
+  background: #F7F5F2;
+  color: #0a2540;
+  text-align: left;
 }
 
 .subpage-hero-content {
-  max-width: 800px;
+  position: relative;
+  max-width: 1300px;
+  height: 330px;
   margin: 0 auto;
+  background: #FAF8F4;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid #E7E2D9;
+  box-shadow: 0 24px 60px rgba(20, 33, 61, 0.10), 0 4px 16px rgba(20, 33, 61, 0.06);
+  display: flex;
+  align-items: center;
+}
+
+.subpage-hero-text {
   position: relative;
   z-index: 2;
+  padding: 36px 56px;
+  max-width: 580px;
+  min-width: 0;
+}
+
+.subpage-hero-media {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 80%;
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+}
+
+.subpage-hero-media--compact {
+  height: 70%;
+  right: 48px;
+}
+
+.subpage-hero-media img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
 }
 
 .subpage-hero h1 {
-  font-size: 3rem;
-  color: #ffffff;
-  margin-bottom: 1rem;
-  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  font-size: 2.55rem;
+  line-height: 1.15;
+  color: #0a2540;
+  margin: 14px 0 0.85rem;
+  max-width: 540px;
+  text-shadow: none;
 }
 
 .subpage-hero p {
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 650px;
-  margin: 0 auto 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #334155;
+  max-width: 500px;
+  margin: 0;
 }
 
 .breadcrumbs {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  padding: 6px 16px;
+  background: #F7F5F2;
+  padding: 6px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0a2540;
+  border: 1px solid #E7E2D9;
 }
 
 .breadcrumbs a {
-  color: rgba(255, 255, 255, 0.8);
+  color: #334155;
 }
 
 .breadcrumbs a:hover {
-  color: #ffffff;
+  color: #0a2540;
   text-decoration: underline;
 }
 
 .breadcrumbs span {
-  color: var(--brand-teal-light);
+  color: #006666;
   font-weight: 700;
+}
+
+.subpage-hero .badge-pill {
+  color: #006666;
+  background: rgba(0, 128, 128, 0.1);
+  border: 1px solid rgba(0, 128, 128, 0.2);
 }
 
 /* ==========================================================================
@@ -1714,9 +1770,9 @@ img {
   }
 
   .brand-logo img {
-    height: 105px;
+    height: 40px;
     width: auto;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .admin-portal-btn {
@@ -1734,11 +1790,50 @@ img {
   }
 
   .subpage-hero {
-    padding: 70px 5% 50px;
+    padding: 16px 16px 12px;
+  }
+
+  .subpage-hero-content {
+    display: block;
+    height: auto;
+    border-radius: 20px;
+  }
+
+  .subpage-hero-text {
+    padding: 24px 22px 10px;
+    max-width: none;
+  }
+
+  .subpage-hero-media {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    height: 160px;
+    padding: 0 16px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .subpage-hero-media--compact {
+    height: 150px;
+    right: auto;
+  }
+
+  .subpage-hero-media img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
   }
 
   .subpage-hero h1 {
-    font-size: 2.2rem;
+    font-size: 1.85rem;
   }
 
   .subpage-hero p {

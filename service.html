@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,7 +7,7 @@
   <title>Our Services | Madneshwar Logistics</title>
   <meta name="description"
     content="Comprehensive logistics services: B2B freight transportation, B2C last-mile deliveries, 3PL warehousing, and customized supply chain operations.">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/logo-only.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/modern-style.css">
@@ -49,8 +49,11 @@
 
     .service-card-deep img {
       width: 100%;
-      height: 230px;
+      height: auto;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
     .service-card-deep-body {
@@ -136,7 +139,7 @@
   <header class="site-header" id="navbar">
     <div class="header-container">
       <a href="index.html" class="brand-logo" title="Madneshwar Logistics Home">
-        <img src="assets/logo.png" alt="Madneshwar Logistics">
+        <img src="assets/logo-only.png" alt="Madneshwar Logistics">
       </a>
 
       <nav class="nav-capsule-wrapper" id="navMenu">
@@ -151,19 +154,19 @@
             <ul class="dropdown-menu">
               <li>
                 <a href="b2b.html">
-                  <span class="dropdown-icon"><i class="fas fa-truck-moving"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-b2b.webp" alt="" width="24" height="24"></span>
                   B2B Logistics
                 </a>
               </li>
               <li>
                 <a href="b2c.html">
-                  <span class="dropdown-icon"><i class="fas fa-dolly"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-b2c.webp" alt="" width="24" height="24"></span>
                   B2C E-commerce
                 </a>
               </li>
               <li>
                 <a href="3lp.html">
-                  <span class="dropdown-icon"><i class="fas fa-warehouse"></i></span>
+                  <span class="dropdown-icon"><img src="assets/menu-icon-3pl.webp" alt="" width="24" height="24"></span>
                   3PL Warehousing
                 </a>
               </li>
@@ -204,13 +207,18 @@
   <!-- ==================== SUBPAGE HERO ==================== -->
   <section class="subpage-hero">
     <div class="subpage-hero-content">
-      <div class="breadcrumbs">
+      <div class="subpage-hero-text">
+        <div class="breadcrumbs">
         <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
         <span>Services</span>
       </div>
-      <h1 style="margin-top: 15px;">Enterprise Logistics Solutions</h1>
+      <h1>Enterprise Logistics Solutions</h1>
       <p>Customized transportation, warehousing, and fulfillment infrastructure designed to power high-growth commerce
         and industrial supply chains.</p>
+      </div>
+      <div class="subpage-hero-media">
+        <img src="assets/services-banner-3d.webp" alt="Enterprise Logistics Solutions">
+      </div>
     </div>
   </section>
 
@@ -226,7 +234,7 @@
     <div class="services-grid-full">
       <!-- 1. B2B Freight -->
       <div class="service-card-deep">
-        <img src="assets/b2b-hero.jpg" alt="B2B Logistics">
+        <img loading="lazy" src="assets/service-card-b2b-freight.webp" alt="B2B Logistics">
         <div class="service-card-deep-body">
           <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">Corporate & Industrial</div>
           <h3>B2B Freight Logistics</h3>
@@ -245,7 +253,7 @@
 
       <!-- 2. B2C Delivery -->
       <div class="service-card-deep">
-        <img src="assets/b2c-img.jpg" alt="B2C Last-Mile Delivery">
+        <img loading="lazy" src="assets/service-card-b2c-last-mile.webp" alt="B2C Last-Mile Delivery">
         <div class="service-card-deep-body">
           <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">E-commerce & Retail</div>
           <h3>B2C Last-Mile Delivery</h3>
@@ -264,7 +272,7 @@
 
       <!-- 3. 3PL Warehousing -->
       <div class="service-card-deep">
-        <img src="assets/service-img.jpg" alt="3PL Warehousing">
+        <img loading="lazy" src="assets/service-card-3pl-warehousing.webp" alt="3PL Warehousing">
         <div class="service-card-deep-body">
           <div class="badge-pill" style="align-self: flex-start; margin-bottom: 12px;">Storage & Fulfillment</div>
           <h3>3PL Smart Warehousing</h3>
@@ -447,7 +455,7 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <script src="assets/navbar.js"></script>
+  <script defer src="assets/navbar.js"></script>
 </body>
 
 </html>

@@ -1,282 +1,367 @@
-import { db } from './firebase-config.js';
-import { 
-  doc, 
-  getDoc, 
-  collection, 
-  query, 
-  where,
-  orderBy, 
-  getDocs 
-} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { supabase, isSupabaseConfigured, formatDate, formatDateTime } from './supabase-client.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-  const loadingState = document.getElementById('loading-state');
-  const errorState = document.getElementById('error-state');
-  const resultsSection = document.getElementById('results-section');
-  
-  const urlParams = new URLSearchParams(window.location.search);
-  const searchId = urlParams.get('id')?.trim();
-  const searchType = (urlParams.get('type') || 'consignment').toLowerCase();
-  
-  if (!searchId) {
-    errorState.style.display = 'block';
-    document.getElementById('error-message').textContent = 'No consignment or invoice number provided.';
-    return;
+const el = (id) => document.getElementById(id);
+
+function div(cls, text) {
+  const n = document.createElement('div');
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+const PROGRESS_MAP = {
+  pending: { progress: 0.08, truckAnchor: 0.25, delivered: false },
+  'picked up': { progress: 0.28, truckAnchor: 0.4, delivered: false },
+  'in transit': { progress: 0.58, truckAnchor: 0.5, delivered: false },
+  'out for delivery': { progress: 0.84, truckAnchor: 0.65, delivered: false },
+  delivered: { progress: 1.0, truckAnchor: 0.86, delivered: true },
+  cancelled: { progress: 0.08, truckAnchor: 0.25, delivered: false }
+};
+
+let currentShipment = null;
+let podToastTimer = null;
+
+function hidePodToast() {
+  const podToast = el('podToast');
+  if (!podToast) return;
+  if (podToastTimer) {
+    clearTimeout(podToastTimer);
+    podToastTimer = null;
   }
-  
-  // UI Reset
-  resultsSection.style.display = 'none';
-  errorState.style.display = 'none';
-  loadingState.style.display = 'block';
-  
-  const fetchShipment = async () => {
-    try {
-      let data = null;
-      let actualTrackingNum = searchId;
+  podToast.classList.remove('show');
+  podToast.textContent = '';
+}
 
-      // Case 1: STRICT Search by Invoice Number
-      if (searchType === 'invoice') {
-        const shipmentsRef = collection(db, 'shipments');
-        const qInvoice = query(shipmentsRef, where('invoiceNumber', '==', searchId));
-        const querySnapshot = await getDocs(qInvoice);
-        
-        if (!querySnapshot.empty) {
-          const docSnap = querySnapshot.docs[0];
-          data = docSnap.data();
-          actualTrackingNum = data.trackingNumber || docSnap.id;
-        } else {
-          // Case-insensitive / trimmed match strictly across invoiceNumber field only
-          const allDocs = await getDocs(shipmentsRef);
-          allDocs.forEach((d) => {
-            const row = d.data();
-            if (row.invoiceNumber && row.invoiceNumber.toString().trim().toLowerCase() === searchId.toLowerCase()) {
-              data = row;
-              actualTrackingNum = row.trackingNumber || d.id;
-            }
-          });
-        }
-      } 
-      // Case 2: STRICT Search by Consignment / Tracking Number
-      else {
-        const docRef = doc(db, 'shipments', searchId);
-        const docSnap = await getDoc(docRef);
-        
-        if (docSnap.exists()) {
-          data = docSnap.data();
-          actualTrackingNum = searchId;
-        } else {
-          // Check if cnote or trackingNumber matches case-insensitively, strictly without checking invoiceNumber
-          const shipmentsRef = collection(db, 'shipments');
-          const allDocs = await getDocs(shipmentsRef);
-          allDocs.forEach((d) => {
-            const row = d.data();
-            const trackNum = (row.trackingNumber || d.id || '').toString().trim().toLowerCase();
-            const cnoteNum = (row.cnote || '').toString().trim().toLowerCase();
-            const target = searchId.toLowerCase();
-            if (trackNum === target || cnoteNum === target) {
-              data = row;
-              actualTrackingNum = row.trackingNumber || d.id;
-            }
-          });
-        }
-      }
-      
-      if (!data) {
-        loadingState.style.display = 'none';
-        errorState.style.display = 'block';
-        const typeLabel = searchType === 'invoice' ? 'Invoice Number' : 'Consignment Number';
-        document.getElementById('error-message').textContent = `No shipment found matching ${typeLabel} "${searchId}". Please select the correct search option or verify the number.`;
-        return;
-      }
-      
-      // 2. Fetch Timeline Data using actual tracking number
-      const timelineRef = collection(db, 'shipments', actualTrackingNum, 'timeline');
-      const q = query(timelineRef, orderBy('timestamp', 'asc'));
-      const querySnapshot = await getDocs(q);
-      
-      const timelineEntries = [];
-      querySnapshot.forEach((doc) => {
-        timelineEntries.push(doc.data());
-      });
-      
-      // 3. Populate DOM & POD System
-      populateShipmentDetails(data);
-      setupPodDownload(data);
-      
-      // 4. Update Main Status Badge
-      const mainBadge = document.getElementById('main-status-badge');
-      const status = (data.status || 'Pending').toLowerCase();
-      
-      populateTimeline(timelineEntries, status);
-      
-      if (status === 'delivered') {
-        mainBadge.textContent = 'Delivered';
-        mainBadge.style.background = '#28a745';
-      } else if (status === 'in transit') {
-        mainBadge.textContent = 'In Transit';
-        mainBadge.style.background = '#ffc107';
-        mainBadge.style.color = '#333';
-      } else if (status === 'cancelled') {
-        mainBadge.textContent = 'Cancelled';
-        mainBadge.style.background = '#dc3545';
-      } else {
-        mainBadge.textContent = data.status || 'Pending';
-        mainBadge.style.background = '#007bff';
-      }
-      
-      // 5. Show Results
-      loadingState.style.display = 'none';
-      resultsSection.style.display = 'block';
-      
-    } catch (error) {
-      console.error("Error fetching shipment: ", error);
-      loadingState.style.display = 'none';
-      document.getElementById('error-message').textContent = 'An error occurred while fetching your shipment details. Please try again.';
-      errorState.style.display = 'block';
-    }
+function showPodToast(msg) {
+  const podToast = el('podToast');
+  if (!podToast) return;
+  if (podToastTimer) clearTimeout(podToastTimer);
+  podToast.textContent = msg;
+  podToast.classList.add('show');
+  podToastTimer = setTimeout(hidePodToast, 2600);
+}
+
+// ============================================================================
+// TRUCK MOTION (Exact locked design: compositor-only transforms + IntersectionObserver)
+// ============================================================================
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let driveState = null;
+let drivePending = false;
+let driveObserver = null;
+
+function easeDrive(t) {
+  return Math.sin(Math.pow(t, 1.12) * Math.PI / 2);
+}
+
+function phaseBump(t, from, to) {
+  if (t <= from || t >= to) return 0;
+  return Math.sin(Math.PI * (t - from) / (to - from));
+}
+
+function getMotionConfig(status) {
+  return PROGRESS_MAP[(status || 'pending').toLowerCase()] || PROGRESS_MAP.pending;
+}
+
+function driveGeometry(cfg) {
+  const routeTrack = document.querySelector('.track');
+  const truckWrap = document.querySelector('.truck-wrap');
+  truckWrap.style.left = '0px';
+  const trackRect = routeTrack.getBoundingClientRect();
+  const panelRect = routeTrack.closest('.result-panel').getBoundingClientRect();
+  const trackW = routeTrack.clientWidth;
+  const truckW = truckWrap.offsetWidth;
+  return {
+    startX: panelRect.left + 10 - trackRect.left,
+    targetX: cfg.progress * trackW - cfg.truckAnchor * truckW,
+    progress: cfg.progress
   };
-  
-  fetchShipment();
-});
+}
 
-const populateShipmentDetails = (data) => {
-  const fields = [
-    'trackingNumber', 'invoiceNumber', 'packageCount', 'cnoteDate',
-    'origin', 'destination', 'consignor', 'consignee', 'fromCity',
-    'toCity', 'chargeableWeight', 'edd', 'eedd', 'cancelled',
-    'currentLocation', 'eddReason', 'boxes', 'shipmentValue',
-    'cnote', 'bookingDate', 'unloadingDate', 'pod'
-  ];
-  
-  fields.forEach(field => {
-    const el = document.getElementById(`val-${field}`);
-    if (el) {
-      el.textContent = data[field] || '-';
-    }
-  });
-};
+function applyDriveFrame(geom, t) {
+  const truckWrap = document.querySelector('.truck-wrap');
+  const trackFill = document.querySelector('.track-fill');
+  const truckImg = document.querySelector('.route-truck');
+  const truckShadow = document.querySelector('.truck-shadow');
+  const roadClip = document.querySelector('.road-clip');
+  const roadDashes = document.querySelector('.road-dashes');
 
-// Helper to automatically download file across browsers & Cloudinary
-const triggerFileDownload = async (url, filename) => {
-  try {
-    // 1. Try Blob download for direct silent browser download
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("Direct fetch failed");
-    const blob = await res.blob();
-    const blobUrl = window.URL.createObjectURL(blob);
+  const eased = t >= 1 ? 1 : easeDrive(t);
+  const x = geom.startX + (geom.targetX - geom.startX) * eased;
+  truckWrap.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+  trackFill.style.transform = `scaleX(${(geom.progress * eased).toFixed(4)})`;
 
-    const a = document.createElement('a');
-    a.style.display = 'none';
-    a.href = blobUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-
-    setTimeout(() => {
-      window.URL.revokeObjectURL(blobUrl);
-      if (document.body.contains(a)) document.body.removeChild(a);
-    }, 1500);
-  } catch (e) {
-    // 2. Cloudinary fl_attachment Fallback
-    let directUrl = url;
-    if (url.includes('cloudinary.com') && url.includes('/upload/')) {
-      const cleanName = filename.replace(/\.[^/.]+$/, "");
-      directUrl = url.replace('/upload/', `/upload/fl_attachment:${encodeURIComponent(cleanName)}/`);
-    }
-
-    const a = document.createElement('a');
-    a.style.display = 'none';
-    a.href = directUrl;
-    a.target = '_blank';
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      if (document.body.contains(a)) document.body.removeChild(a);
-    }, 1500);
-  }
-};
-
-const setupPodDownload = (data) => {
-  const downloadBtn = document.getElementById('download-pod');
-  if (!downloadBtn) return;
-
-  const podUrl = data.podUrl || (data.pod && (data.pod.startsWith('http') || data.pod.startsWith('data:')) ? data.pod : null);
-  const status = (data.status || '').toLowerCase();
-  const trackingNum = data.trackingNumber || 'Consignment';
-  const isPdf = podUrl ? podUrl.toLowerCase().includes('.pdf') : false;
-  const fileName = `POD_${trackingNum}.${isPdf ? 'pdf' : 'jpg'}`;
-
-  if (podUrl) {
-    // POD Document is attached and ready for direct automatic download
-    downloadBtn.classList.add('ready');
-    downloadBtn.classList.remove('disabled');
-    downloadBtn.innerHTML = '<i class="fas fa-file-arrow-down"></i> Download Proof of Delivery (POD)';
-    
-    downloadBtn.onclick = async () => {
-      downloadBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Downloading POD Document...';
-      
-      // Directly download file to device
-      await triggerFileDownload(podUrl, fileName);
-
-      setTimeout(() => {
-        downloadBtn.innerHTML = '<i class="fas fa-check-circle"></i> Download Complete — Click to Download Again';
-        setTimeout(() => {
-          downloadBtn.innerHTML = '<i class="fas fa-file-arrow-down"></i> Download Proof of Delivery (POD)';
-        }, 3000);
-      }, 800);
-    };
-  } else {
-    // POD Not yet attached
-    if (status === 'delivered') {
-      downloadBtn.classList.remove('ready');
-      downloadBtn.classList.add('disabled');
-      downloadBtn.innerHTML = '<i class="fas fa-file-signature"></i> POD Document Processing';
-      downloadBtn.onclick = () => {
-        alert("The physical Proof of Delivery receipt has been confirmed and the digital copy is currently being uploaded by the destination hub.");
-      };
-    } else {
-      downloadBtn.classList.remove('ready');
-      downloadBtn.classList.add('disabled');
-      downloadBtn.innerHTML = '<i class="fas fa-clock"></i> POD Available Upon Delivery';
-      downloadBtn.onclick = () => {
-        alert("Proof of Delivery (POD) will be available for download once this consignment is successfully delivered to the consignee.");
-      };
-    }
-  }
-};
-
-const populateTimeline = (entries, status = '') => {
-  const list = document.getElementById('timelineList');
-  list.innerHTML = '';
-  
-  if (entries.length === 0) {
-    list.innerHTML = '<li>No timeline events recorded.</li>';
+  if (t >= 1) {
+    truckImg.style.transform = '';
+    truckShadow.style.transform = '';
+    truckShadow.style.opacity = '';
+    roadClip.style.opacity = '0';
     return;
   }
-  
-  entries.forEach((entry, index) => {
-    const isLast = index === entries.length - 1;
-    const isDelivered = (entry.title && entry.title.toLowerCase().includes('deliver')) || (isLast && status === 'delivered');
-    
-    let liClass = 'timeline-item active';
-    if (isLast && !isDelivered) liClass += ' current-location';
-    if (isDelivered) liClass += ' delivered';
-    
-    const li = document.createElement('li');
-    li.className = liClass;
-    
-    li.innerHTML = `
-      <div class="timeline-status">
-        <span>${entry.title || 'Event'}</span>
-        <span class="status-badge">${entry.badge || ''}</span>
-      </div>
-      <div class="timeline-date">
-        <i class="fas fa-map-marker-alt"></i> ${entry.location || 'Location Not Set'}<br>
-        <i class="fas fa-clock"></i> ${entry.time || ''}
-      </div>
-    `;
-    
-    list.appendChild(li);
+
+  const speed = Math.sin(Math.PI * Math.pow(t, 0.85));
+  const lean = -0.7 * phaseBump(t, 0, 0.26) + 0.9 * phaseBump(t, 0.55, 1);
+  truckImg.style.transform = `translateY(${(-1.4 * speed).toFixed(2)}px) rotate(${lean.toFixed(3)}deg)`;
+  truckShadow.style.transform = `scaleX(${(1 + 0.07 * speed).toFixed(3)}) scaleY(${(1 - 0.1 * speed).toFixed(3)})`;
+  truckShadow.style.opacity = (0.92 - 0.2 * speed).toFixed(3);
+  roadClip.style.opacity = (0.75 * speed).toFixed(3);
+  const travelled = (geom.targetX - geom.startX) * eased;
+  roadDashes.style.transform = `translate3d(${(-((travelled * 0.5) % 26)).toFixed(2)}px,0,0)`;
+}
+
+function cancelDrive() {
+  if (!driveState) return;
+  cancelAnimationFrame(driveState.raf);
+  driveState = null;
+}
+
+function placeTruck(cfg) {
+  const truckWrap = document.querySelector('.truck-wrap');
+  cancelDrive();
+  applyDriveFrame(driveGeometry(cfg), 1);
+  truckWrap.classList.toggle('is-idle', !reducedMotion.matches);
+}
+
+function playDrive(cfg) {
+  const truckWrap = document.querySelector('.truck-wrap');
+  const arrivalRing = document.querySelector('.arrival-ring');
+  drivePending = false;
+  cancelDrive();
+  truckWrap.classList.remove('is-idle');
+  arrivalRing.classList.remove('pulse');
+
+  if (reducedMotion.matches) {
+    placeTruck(cfg);
+    return;
+  }
+
+  const state = {
+    cfg,
+    geom: driveGeometry(cfg),
+    duration: cfg.delivered ? 2050 : 1800,
+    startTime: performance.now() + 70,
+    raf: 0
+  };
+  driveState = state;
+  applyDriveFrame(state.geom, 0);
+
+  function frame(now) {
+    if (driveState !== state) return;
+    const t = Math.min(1, Math.max(0, (now - state.startTime) / state.duration));
+    applyDriveFrame(state.geom, t);
+    if (t < 1) {
+      state.raf = requestAnimationFrame(frame);
+      return;
+    }
+    driveState = null;
+    truckWrap.classList.add('is-idle');
+    void arrivalRing.offsetWidth;
+    arrivalRing.classList.add('pulse');
+  }
+  state.raf = requestAnimationFrame(frame);
+}
+
+function initDriveOnView(cfg) {
+  const routeSection = document.querySelector('.route');
+  const truckWrap = document.querySelector('.truck-wrap');
+  const arrivalRing = document.querySelector('.arrival-ring');
+
+  cancelDrive();
+  truckWrap.classList.remove('is-idle');
+  arrivalRing.classList.remove('pulse');
+
+  if (reducedMotion.matches) {
+    drivePending = false;
+    placeTruck(cfg);
+    return;
+  }
+
+  drivePending = true;
+  applyDriveFrame(driveGeometry(cfg), 0);
+
+  if ('IntersectionObserver' in window) {
+    if (driveObserver) driveObserver.disconnect();
+    driveObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (drivePending && entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+          driveObserver.unobserve(routeSection);
+          playDrive(cfg);
+        }
+      });
+    }, { threshold: [0, 0.4, 0.75] });
+    driveObserver.observe(routeSection);
+  } else {
+    playDrive(cfg);
+  }
+
+  window.addEventListener('resize', () => {
+    if (!drivePending) placeTruck(cfg);
   });
-};
+}
+
+// ============================================================================
+// RENDERING & DATA FETCH (RPC ONLY)
+// ============================================================================
+
+function renderResult(data) {
+  currentShipment = data;
+  const result = el('result');
+  const cfg = getMotionConfig(data.status);
+
+  const fromCity = data.from_city || data.origin || '—';
+  const toCity = data.to_city || data.destination || '—';
+  const curLoc = data.current_location || fromCity;
+
+  result.classList.toggle('is-delivered', cfg.delivered);
+  el('rStatus').textContent = data.status || 'Pending';
+  el('rFrom').textContent = fromCity;
+  el('rTo').textContent = toCity;
+  el('lStart').textContent = fromCity;
+  el('lNow').textContent = curLoc;
+  el('lEnd').textContent = toCity;
+
+  // Position dot & label for current progress
+  const dotNow = document.querySelector('.t-dot.now');
+  const lblNow = document.querySelector('.track-labels .l-now');
+  const ring = document.querySelector('.arrival-ring');
+  const pct = `${Math.round(cfg.progress * 100)}%`;
+  if (dotNow) dotNow.style.left = pct;
+  if (lblNow) lblNow.style.left = pct;
+  if (ring && !cfg.delivered) ring.style.left = pct;
+
+  // Details grid: Consignment + Invoice + safe fields only (no Last Updated, no private fields)
+  const details = el('rDetails');
+  details.textContent = '';
+  const pairs = [
+    ['Consignment Number', data.consignment_number || '—'],
+    ['Invoice Number', data.invoice_number || '—'],
+    ['Current Location', curLoc],
+    ['Expected Delivery', data.edd ? formatDate(data.edd) : '—'],
+    ['Packages', data.package_count != null ? String(data.package_count) : '—'],
+    ['Weight', data.chargeable_weight || '—']
+  ];
+  pairs.forEach(([label, value]) => {
+    const cell = div('');
+    cell.appendChild(div('detail-label', label));
+    cell.appendChild(div('detail-value', value));
+    details.appendChild(cell);
+  });
+
+  // Timeline: newest first
+  const timeline = el('rTimeline');
+  timeline.textContent = '';
+  const updates = Array.isArray(data.updates) ? [...data.updates].reverse() : [];
+  if (updates.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'latest';
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const head = div('tl-row');
+    const st = document.createElement('span');
+    st.className = 'tl-status';
+    st.textContent = data.status || 'Pending';
+    head.appendChild(st);
+    li.appendChild(dot);
+    li.appendChild(head);
+    li.appendChild(div('tl-where', curLoc));
+    timeline.appendChild(li);
+  } else {
+    updates.forEach((u, i) => {
+      const li = document.createElement('li');
+      if (i === 0) li.className = 'latest';
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const head = div('tl-row');
+      const st = document.createElement('span');
+      st.className = 'tl-status';
+      st.textContent = u.status || 'Update';
+      const when = document.createElement('span');
+      when.className = 'tl-when';
+      when.textContent = formatDateTime(u.event_time);
+      head.appendChild(st);
+      head.appendChild(when);
+      li.appendChild(dot);
+      li.appendChild(head);
+      li.appendChild(div('tl-where', u.location || '—'));
+      timeline.appendChild(li);
+    });
+  }
+
+  hidePodToast();
+  el('loadingState').hidden = true;
+  el('errorState').hidden = true;
+  result.hidden = false;
+
+  requestAnimationFrame(() => initDriveOnView(cfg));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const podBtn = el('podButton');
+  if (podBtn) {
+    podBtn.addEventListener('click', () => {
+      const url = currentShipment && typeof currentShipment.pod_url === 'string' && currentShipment.pod_url.startsWith('http')
+        ? currentShipment.pod_url
+        : null;
+      if (url) {
+        hidePodToast();
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.download = `${currentShipment.consignment_number || 'POD'}-POD`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        showPodToast('Not uploaded yet');
+      }
+    });
+  }
+
+  const showError = (msg) => {
+    el('loadingState').hidden = true;
+    el('result').hidden = true;
+    el('errorMessage').textContent = msg;
+    el('errorState').hidden = false;
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const query = (params.get('id') || '').trim();
+  const type = (params.get('type') || 'consignment').toLowerCase() === 'invoice' ? 'invoice' : 'consignment';
+
+  if (!query) {
+    showError('No consignment or invoice number provided.');
+    return;
+  }
+
+  if (!supabase && !isSupabaseConfigured()) {
+    showError('Tracking service is not configured yet.');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase.rpc('track_shipment_public', {
+      p_query: query,
+      p_type: type
+    });
+
+    if (error) {
+      console.error('Tracking RPC error:', error);
+      showError('Unable to check shipment status right now. Please try again.');
+      return;
+    }
+
+    if (!data) {
+      const label = type === 'invoice' ? 'Invoice Number' : 'Consignment Number';
+      showError(`No shipment found for ${label} "${query}".`);
+      return;
+    }
+
+    renderResult(data);
+  } catch (err) {
+    console.error('Tracking error:', err);
+    showError('Unable to check shipment status right now. Please try again.');
+  }
+});
