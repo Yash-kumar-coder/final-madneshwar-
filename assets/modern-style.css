@@ -811,12 +811,12 @@ img {
 }
 
 .partner-logo-img {
-  height: 40px;
+  height: 44px;
   width: auto;
-  max-width: 140px;
+  max-width: 150px;
   object-fit: contain;
-  display: inline-block;
-  vertical-align: middle;
+  flex-shrink: 0;
+  display: block;
 }
 
 .author-info h4 {
@@ -895,9 +895,11 @@ img {
 .partner-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
+  min-height: 68px;
   background: #ffffff;
-  padding: 14px 28px;
+  padding: 12px 26px;
   border-radius: 999px;
   border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 4px 18px rgba(10, 25, 47, 0.04);
@@ -1186,8 +1188,31 @@ img {
 }
 
 .subpage-hero-media--compact {
-  height: 70%;
+  height: 64%;
   right: 48px;
+}
+
+.service-feature-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 15px 0 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.service-feature-list li i {
+  color: var(--brand-teal);
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .subpage-hero-media img {
@@ -1821,7 +1846,7 @@ img {
   }
 
   .subpage-hero-media--compact {
-    height: 150px;
+    height: 140px;
     right: auto;
   }
 

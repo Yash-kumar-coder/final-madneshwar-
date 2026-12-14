@@ -228,17 +228,18 @@
   }
   .pod-btn:hover{background:#0E1830}
   .pod-btn svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor}
-  .pod-toast{
-    position:fixed;left:50%;z-index:50;
-    bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,12px);
-    background:var(--navy);color:#fff;border-radius:12px;
-    padding:14px 20px;font-size:14.5px;font-weight:700;white-space:nowrap;
-    box-shadow:0 12px 32px rgba(20,33,61,.22);
-    opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  .pod-modal{
+    position:fixed;inset:0;z-index:60;background:rgba(20,33,61,.42);
+    display:grid;place-items:center;padding:20px;
   }
-  .pod-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .pod-modal[hidden]{display:none}
+  .pod-modal-card{
+    width:min(100%,360px);background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(20,33,61,.20);
+  }
+  .pod-modal-card h3{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--navy)}
+  .pod-modal-card p{margin:0 0 20px;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .pod-modal-card .pod-btn{width:100%}
 
   /* Demo preview switch, small at the very bottom */
   .demo-switcher{
@@ -429,7 +430,13 @@
   <span>&copy; 2026</span>
 </footer>
 
-<div class="pod-toast" id="podToast" role="status" aria-live="polite"></div>
+<div class="pod-modal" id="podModal" role="dialog" aria-modal="true" aria-labelledby="podModalTitle" hidden>
+  <div class="pod-modal-card">
+    <h3 id="podModalTitle">Not uploaded yet</h3>
+    <p>Proof of Delivery has not been uploaded for this shipment yet.</p>
+    <button class="pod-btn" type="button" id="podModalClose">OK</button>
+  </div>
+</div>
 
 <script type="module" src="js/track.js"></script>
 </body>

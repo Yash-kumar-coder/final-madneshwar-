@@ -19,26 +19,18 @@ const PROGRESS_MAP = {
 };
 
 let currentShipment = null;
-let podToastTimer = null;
 
-function hidePodToast() {
-  const podToast = el('podToast');
-  if (!podToast) return;
-  if (podToastTimer) {
-    clearTimeout(podToastTimer);
-    podToastTimer = null;
-  }
-  podToast.classList.remove('show');
-  podToast.textContent = '';
+function hidePodPopup() {
+  const modal = el('podModal');
+  if (modal) modal.hidden = true;
 }
 
-function showPodToast(msg) {
-  const podToast = el('podToast');
-  if (!podToast) return;
-  if (podToastTimer) clearTimeout(podToastTimer);
-  podToast.textContent = msg;
-  podToast.classList.add('show');
-  podToastTimer = setTimeout(hidePodToast, 2600);
+function showPodPopup() {
+  const modal = el('podModal');
+  if (modal) {
+    modal.hidden = false;
+    el('podModalClose')?.focus();
+  }
 }
 
 // ============================================================================
@@ -289,7 +281,7 @@ function renderResult(data) {
     });
   }
 
-  hidePodToast();
+  hidePodPopup();
   el('loadingState').hidden = true;
   el('errorState').hidden = true;
   result.hidden = false;
@@ -305,7 +297,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ? currentShipment.pod_url
         : null;
       if (url) {
-        hidePodToast();
+        hidePodPopup();
         const a = document.createElement('a');
         a.href = url;
         a.target = '_blank';
@@ -315,10 +307,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         a.click();
         a.remove();
       } else {
-        showPodToast('Not uploaded yet');
+        showPodPopup();
       }
     });
   }
+
+  el('podModalClose')?.addEventListener('click', hidePodPopup);
+  el('podModal')?.addEventListener('click', (e) => {
+    if (e.target === el('podModal')) hidePodPopup();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && el('podModal') && !el('podModal').hidden) hidePodPopup();
+  });
 
   const showError = (msg) => {
     el('loadingState').hidden = true;

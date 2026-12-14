@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/contact.html", "destination": "/contect.html", "permanent": true },
+    { "source": "/3pl.html", "destination": "/3lp.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
