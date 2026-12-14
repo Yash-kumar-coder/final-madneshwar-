@@ -23,12 +23,12 @@ function formatWeight(val) {
 }
 
 const PROGRESS_MAP = {
-  pending: { progress: 0.08, truckAnchor: 0.25, delivered: false },
-  'picked up': { progress: 0.28, truckAnchor: 0.4, delivered: false },
-  'in transit': { progress: 0.58, truckAnchor: 0.5, delivered: false },
-  'out for delivery': { progress: 0.84, truckAnchor: 0.65, delivered: false },
+  pending: { progress: 0, truckAnchor: 0.14, delivered: false, static: true },
+  'picked up': { progress: 0.16, truckAnchor: 0.72, delivered: false },
+  'in transit': { progress: 0.55, truckAnchor: 0.76, delivered: false },
+  'out for delivery': { progress: 0.85, truckAnchor: 0.80, delivered: false },
   delivered: { progress: 1.0, truckAnchor: 0.86, delivered: true },
-  cancelled: { progress: 0.08, truckAnchor: 0.25, delivered: false }
+  cancelled: { progress: 0, truckAnchor: 0.14, delivered: false, static: true, noIdle: true, cancelled: true }
 };
 
 let currentShipment = null;
@@ -124,7 +124,7 @@ function placeTruck(cfg) {
   const truckWrap = document.querySelector('.truck-wrap');
   cancelDrive();
   applyDriveFrame(driveGeometry(cfg), 1);
-  truckWrap.classList.toggle('is-idle', !reducedMotion.matches);
+  truckWrap.classList.toggle('is-idle', !reducedMotion.matches && !cfg.noIdle);
 }
 
 function playDrive(cfg) {
@@ -175,7 +175,7 @@ function initDriveOnView(cfg) {
   truckWrap.classList.remove('is-idle');
   arrivalRing.classList.remove('pulse');
 
-  if (reducedMotion.matches) {
+  if (cfg.static || reducedMotion.matches) {
     drivePending = false;
     placeTruck(cfg);
     return;
@@ -217,9 +217,10 @@ function renderResult(data) {
   const toCity = formatPlace(data.to_city || data.destination || '—');
   const curLoc = formatPlace(data.current_location || fromCity);
   const norm = (v) => String(v || '').trim().toLowerCase();
-  const hideNowMarker = norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
+  const hideNowMarker = cfg.progress === 0 || norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
 
   result.classList.toggle('is-delivered', cfg.delivered);
+  result.classList.toggle('is-cancelled', !!cfg.cancelled);
   el('rStatus').textContent = data.status || 'Pending';
   el('rFrom').textContent = fromCity;
   el('rTo').textContent = toCity;
@@ -242,7 +243,7 @@ function renderResult(data) {
   }
   if (ring) {
     ring.style.left = pct;
-    ring.style.display = cfg.delivered ? 'none' : '';
+    ring.style.display = (cfg.delivered || cfg.static) ? 'none' : '';
   }
 
   // Details grid: Consignment + Invoice + safe fields only (no Last Updated, no private fields)
