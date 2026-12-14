@@ -338,7 +338,8 @@
   .list-date{font-size:13px;color:var(--muted);font-weight:600}
   .row-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .row-actions .action-btn{min-height:42px}
-  .action-btn.danger{color:#9A2B14}
+  .action-btn.danger{border-color:#E7B8A8;background:#FFF5F2;color:#9A2B14}
+  .action-btn.danger:hover{background:#FFE5DE}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
   .field{display:flex;flex-direction:column;gap:8px;min-width:0}
   .field.full{grid-column:1/-1}
@@ -637,7 +638,8 @@
       <div class="sub-head">
         <h1 id="detailTitle">DEMO-1048</h1>
         <div class="head-actions"><span class="status transit" id="detailStatus"><i></i>In Transit</span>
-        <button class="btn" type="button" id="copyDetail">Copy Tracking Link</button></div>
+        <button class="btn" type="button" id="copyDetail">Copy Tracking Link</button>
+        <button class="btn danger" type="button" id="deleteDetailBtn">Delete Shipment</button></div>
       </div>
 
       <section class="plain-panel" aria-label="Quick Status Update">

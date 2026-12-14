@@ -228,7 +228,7 @@ function renderShipments() {
         <button class="action-btn" type="button" data-act="copy">Copy Link</button>
         <button class="action-btn" type="button" data-act="view">View</button>
         <button class="action-btn primary" type="button" data-act="edit">Edit</button>
-        <button class="action-btn danger" type="button" data-act="delete">Delete</button>
+        <button class="action-btn danger" type="button" data-act="delete">Delete Shipment</button>
       </div>
     </article>`;
   }).join('');
@@ -400,16 +400,23 @@ function renderMessages() {
       showToast(res.error || 'Could not update message');
     }
   });
-  $('#msgDelete')?.addEventListener('click', () => openDeleteConfirm(m));
+  $('#msgDelete')?.addEventListener('click', () => openDeleteConfirm({ type: 'inquiry', item: m }));
 }
 
-let pendingDeleteInquiry = null;
+let pendingDelete = null;
 
-function openDeleteConfirm(inquiry) {
-  if (!inquiry) return;
-  pendingDeleteInquiry = inquiry;
+function openDeleteConfirm(payload) {
+  if (!payload || !payload.item) return;
+  pendingDelete = payload;
+  const title = $('#confirmTitle');
   const sub = $('#confirmSub');
-  if (sub) sub.textContent = `Message from ${inquiry.company || inquiry.name || 'Client'} will be permanently deleted.`;
+  if (payload.type === 'shipment') {
+    if (title) title.textContent = 'Delete this shipment?';
+    if (sub) sub.textContent = `Shipment ${payload.item.consignment_number || ''} will be permanently deleted. This cannot be undone.`;
+  } else {
+    if (title) title.textContent = 'Delete this message?';
+    if (sub) sub.textContent = `Message from ${payload.item.company || payload.item.name || 'Client'} will be permanently deleted.`;
+  }
   const modal = $('#confirmModal');
   if (modal) {
     modal.hidden = false;
@@ -418,7 +425,7 @@ function openDeleteConfirm(inquiry) {
 }
 
 function closeDeleteConfirm() {
-  pendingDeleteInquiry = null;
+  pendingDelete = null;
   const modal = $('#confirmModal');
   if (modal) modal.hidden = true;
 }
@@ -480,28 +487,8 @@ function bindEvents() {
     } else if (act === 'view' || act === 'edit') {
       openDetails(id);
     } else if (act === 'delete') {
-      if (b.dataset.confirm) {
-        const sh = shipments.find((s) => s.consignment_number === id);
-        if (!sh) return;
-        const res = await deleteShipment(sh.id);
-        if (res.success) {
-          shipments = shipments.filter((s) => s.id !== sh.id);
-          renderDashboard();
-          renderShipments();
-          showToast(res.storageError ? `Shipment deleted (POD cleanup failed: ${res.storageError})` : 'Shipment deleted');
-        } else {
-          showToast(res.error || 'Could not delete shipment');
-        }
-      } else {
-        b.dataset.confirm = '1';
-        b.textContent = 'Confirm Delete';
-        setTimeout(() => {
-          if (b.isConnected) {
-            delete b.dataset.confirm;
-            b.textContent = 'Delete';
-          }
-        }, 3000);
-      }
+      const sh = shipments.find((s) => s.consignment_number === id);
+      if (sh) openDeleteConfirm({ type: 'shipment', item: sh, fromDetails: false });
     }
   });
 
@@ -585,6 +572,10 @@ function bindEvents() {
 
   $('#copyDetail')?.addEventListener('click', () => {
     if (currentShipment) copyText(buildTrackingUrl(currentShipment.consignment_number), 'Tracking link copied');
+  });
+
+  $('#deleteDetailBtn')?.addEventListener('click', () => {
+    if (currentShipment) openDeleteConfirm({ type: 'shipment', item: currentShipment, fromDetails: true });
   });
 
   $('#f-pod')?.addEventListener('change', function () {
@@ -703,7 +694,7 @@ function bindEvents() {
     if (delBtn) {
       const id = delBtn.getAttribute('data-del-msg');
       const target = inquiries.find((item) => String(item.id) === String(id));
-      openDeleteConfirm(target);
+      if (target) openDeleteConfirm({ type: 'inquiry', item: target });
       return;
     }
     const b = e.target.closest('[data-msg]');
@@ -722,12 +713,34 @@ function bindEvents() {
     if (e.key === 'Escape' && $('#confirmModal') && !$('#confirmModal').hidden) closeDeleteConfirm();
   });
   $('#confirmDeleteBtn')?.addEventListener('click', async () => {
-    const target = pendingDeleteInquiry;
-    if (!target) return;
+    const payload = pendingDelete;
+    if (!payload || !payload.item) return;
     const btn = $('#confirmDeleteBtn');
     btn.disabled = true;
     btn.textContent = 'Deleting...';
 
+    if (payload.type === 'shipment') {
+      const sh = payload.item;
+      const res = await deleteShipment(sh.id);
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+
+      if (!res.success) {
+        showToast(res.error || 'Could not delete shipment');
+        return;
+      }
+
+      shipments = shipments.filter((s) => s.id !== sh.id);
+      if (currentShipment && currentShipment.id === sh.id) currentShipment = null;
+      closeDeleteConfirm();
+      renderDashboard();
+      renderShipments();
+      if (payload.fromDetails) showPage('shipments');
+      showToast(res.storageError ? `Shipment deleted (POD cleanup failed: ${res.storageError})` : 'Shipment deleted');
+      return;
+    }
+
+    const target = payload.item;
     const res = await deleteInquiry(target.id);
     btn.disabled = false;
     btn.textContent = 'Delete';
