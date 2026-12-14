@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" type="image/png" href="assets/logo-only.png" />
+<script>
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var isReload = (nav && nav.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
+    if (isReload) window.location.replace('track.html');
+  })();
+</script>
 <link rel="preload" as="image" href="assets/route-truck.png" />
 <title>Track Shipment — Madneshwar Logistics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">

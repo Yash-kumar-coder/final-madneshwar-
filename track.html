@@ -238,7 +238,7 @@
           <input type="text" id="trackNumber" class="track-portal-input" placeholder="Enter consignment number"
             required autocomplete="off">
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1.05rem;">
+        <button type="submit" id="trackBtn" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1.05rem;">
           <i class="fas fa-search"></i> Track Shipment
         </button>
       </form>
@@ -345,13 +345,39 @@
       input.focus();
     }
 
+    const TRACK_BTN_DEFAULT = '<i class="fas fa-search"></i> Track Shipment';
+    let trackTimer = null;
+
+    function resetTrackButton() {
+      const btn = document.getElementById('trackBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = TRACK_BTN_DEFAULT;
+      }
+      if (trackTimer) {
+        clearTimeout(trackTimer);
+        trackTimer = null;
+      }
+    }
+
+    window.addEventListener('pageshow', resetTrackButton);
+
     function trackShipment() {
+      const btn = document.getElementById('trackBtn');
+      if (btn && btn.disabled) return;
       const number = document.getElementById("trackNumber").value.trim();
       if (!number) {
         alert("Please enter a consignment or invoice number");
         return;
       }
-      window.location.href = `tracking-result.html?id=${encodeURIComponent(number)}&type=${encodeURIComponent(currentTrackType)}`;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Tracking...';
+      }
+      const target = `tracking-result.html?id=${encodeURIComponent(number)}&type=${encodeURIComponent(currentTrackType)}`;
+      trackTimer = setTimeout(() => {
+        window.location.href = target;
+      }, 2300);
     }
   </script>
 </body>
