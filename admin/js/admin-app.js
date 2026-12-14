@@ -520,6 +520,65 @@ function bindEvents() {
     p.addEventListener('click', () => setPicked(p.getAttribute('data-value')));
   });
 
+  let guardResolve = null;
+
+  function askStatusGuard({ title, sub, keepLabel, switchLabel }) {
+    return new Promise((resolve) => {
+      guardResolve = resolve;
+      $('#guardTitle').textContent = title;
+      $('#guardSub').textContent = sub;
+      $('#guardKeepBtn').textContent = keepLabel;
+      $('#guardSwitchBtn').textContent = switchLabel;
+      $('#guardModal').hidden = false;
+      $('#guardSwitchBtn').focus();
+    });
+  }
+
+  function closeGuard(answer) {
+    $('#guardModal').hidden = true;
+    const r = guardResolve;
+    guardResolve = null;
+    if (r) r(answer);
+  }
+
+  $('#guardKeepBtn')?.addEventListener('click', () => closeGuard(false));
+  $('#guardSwitchBtn')?.addEventListener('click', () => closeGuard(true));
+  $('#guardModal')?.addEventListener('click', (e) => {
+    if (e.target === $('#guardModal')) closeGuard(null);
+  });
+
+  async function commitStatusUpdate(statusToSave, loc, dt) {
+    const btn = $('#saveUpdate');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    const res = await addTrackingUpdate(currentShipment.id, {
+      status: statusToSave,
+      location: loc,
+      note: $('#u-note')?.value.trim() || null,
+      eventTime: dt
+    });
+    btn.disabled = false;
+    btn.textContent = 'Save Update';
+
+    if (res.success) {
+      setPicked(statusToSave);
+      if ($('#u-note')) $('#u-note').value = '';
+      currentShipment.status = statusToSave;
+      currentShipment.current_location = loc;
+      const pill = $('#detailStatus');
+      pill.className = `status ${statusClass(statusToSave)}`;
+      pill.innerHTML = `<i></i>${escapeHtml(statusToSave)}`;
+      const tlRes = await getTrackingUpdates(currentShipment.id);
+      renderTimeline(tlRes.success ? tlRes.data : []);
+      renderDashboard();
+      renderShipments();
+      showToast('Status update saved');
+    } else {
+      showToast(res.error || 'Could not save update');
+    }
+  }
+
   $('#saveUpdate')?.addEventListener('click', async () => {
     if (!currentShipment) return;
     const loc = $('#u-location').value.trim();
@@ -530,34 +589,32 @@ function bindEvents() {
       return;
     }
 
-    const btn = $('#saveUpdate');
-    if (btn.disabled) return;
-    btn.disabled = true;
-    btn.textContent = 'Saving...';
-    const res = await addTrackingUpdate(currentShipment.id, {
-      status: pickedStatus,
-      location: loc,
-      note: $('#u-note')?.value.trim() || null,
-      eventTime: dt
-    });
-    btn.disabled = false;
-    btn.textContent = 'Save Update';
+    const norm = (v) => String(v || '').trim().toLowerCase();
+    const fromCity = currentShipment.from_city || currentShipment.origin || '';
+    const toCity = currentShipment.to_city || currentShipment.destination || '';
+    let statusToSave = pickedStatus;
 
-    if (res.success) {
-      if ($('#u-note')) $('#u-note').value = '';
-      currentShipment.status = pickedStatus;
-      currentShipment.current_location = loc;
-      const pill = $('#detailStatus');
-      pill.className = `status ${statusClass(pickedStatus)}`;
-      pill.innerHTML = `<i></i>${escapeHtml(pickedStatus)}`;
-      const tlRes = await getTrackingUpdates(currentShipment.id);
-      renderTimeline(tlRes.success ? tlRes.data : []);
-      renderDashboard();
-      renderShipments();
-      showToast('Status update saved');
-    } else {
-      showToast(res.error || 'Could not save update');
+    if (pickedStatus === 'Pending' && fromCity && norm(loc) !== norm(fromCity)) {
+      const choice = await askStatusGuard({
+        title: 'Change status to In Transit?',
+        sub: `Shipment has moved to ${loc}. Change status to In Transit?`,
+        keepLabel: 'Keep Pending',
+        switchLabel: 'Yes, In Transit'
+      });
+      if (choice === null) return;
+      if (choice === true) statusToSave = 'In Transit';
+    } else if (pickedStatus === 'Delivered' && toCity && norm(loc) !== norm(toCity)) {
+      const choice = await askStatusGuard({
+        title: 'Location differs from destination',
+        sub: `Location is ${loc}, while destination is ${toCity}. Change status to Out for Delivery?`,
+        keepLabel: 'Keep Delivered',
+        switchLabel: 'Yes, Out for Delivery'
+      });
+      if (choice === null) return;
+      if (choice === true) statusToSave = 'Out for Delivery';
     }
+
+    await commitStatusUpdate(statusToSave, loc, dt);
   });
 
   $('#saveDetails')?.addEventListener('click', async () => {

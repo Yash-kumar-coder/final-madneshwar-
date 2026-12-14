@@ -797,6 +797,17 @@
   </div>
 </div>
 
+<div class="confirm-modal" id="guardModal" role="dialog" aria-modal="true" aria-labelledby="guardTitle" hidden>
+  <div class="confirm-card">
+    <h2 id="guardTitle">Change status to In Transit?</h2>
+    <p id="guardSub"></p>
+    <div class="confirm-actions">
+      <button class="btn" type="button" id="guardKeepBtn">Keep Pending</button>
+      <button class="btn orange" type="button" id="guardSwitchBtn">Yes, In Transit</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="js/admin-app.js"></script>
