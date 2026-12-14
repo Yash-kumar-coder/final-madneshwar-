@@ -267,10 +267,19 @@ function renderResult(data) {
     details.appendChild(cell);
   });
 
-  // Timeline: newest first
+  // Timeline: newest first, dedupe identical consecutive updates (same status+location+minute)
   const timeline = el('rTimeline');
   timeline.textContent = '';
-  const updates = Array.isArray(data.updates) ? [...data.updates].reverse() : [];
+  const rawUpdates = Array.isArray(data.updates) ? [...data.updates].reverse() : [];
+  const updates = [];
+  for (const u of rawUpdates) {
+    const prev = updates[updates.length - 1];
+    const sameMin = prev && formatDateTime(prev.event_time) === formatDateTime(u.event_time);
+    const sameSt = prev && String(prev.status || '').trim().toLowerCase() === String(u.status || '').trim().toLowerCase();
+    const sameLoc = prev && formatPlace(prev.location) === formatPlace(u.location);
+    if (prev && sameMin && sameSt && sameLoc) continue;
+    updates.push(u);
+  }
   if (updates.length === 0) {
     const li = document.createElement('li');
     li.className = 'latest';

@@ -285,17 +285,38 @@ export async function addTrackingUpdate(shipmentId, { status, location, note, ev
     if (!location || !location.trim()) {
       return { success: false, error: 'Please enter the current location.' };
     }
+    const cleanStatus = status || 'In Transit';
+    const cleanLocation = location.trim();
     const normalizedTime = eventTime
       ? (/[zZ]|[+-]\d{2}:?\d{2}$/.test(eventTime) ? eventTime : `${eventTime}+05:30`)
       : null;
+    const targetIso = normalizedTime ? new Date(normalizedTime).toISOString() : new Date().toISOString();
+
+    const { data: latest } = await client
+      .from('tracking_updates')
+      .select('*')
+      .eq('shipment_id', shipmentId)
+      .order('event_time', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (
+      latest &&
+      String(latest.status || '').trim().toLowerCase() === cleanStatus.toLowerCase() &&
+      String(latest.location || '').trim().toLowerCase() === cleanLocation.toLowerCase() &&
+      Math.abs(new Date(targetIso).getTime() - new Date(latest.event_time).getTime()) < 60000
+    ) {
+      return { success: true, data: latest, deduped: true };
+    }
+
     const { data, error } = await client
       .from('tracking_updates')
       .insert([{
         shipment_id: shipmentId,
-        status: status || 'In Transit',
-        location: location.trim(),
+        status: cleanStatus,
+        location: cleanLocation,
         note: note ? note.trim() : null,
-        event_time: normalizedTime ? new Date(normalizedTime).toISOString() : new Date().toISOString()
+        event_time: targetIso
       }])
       .select()
       .single();
