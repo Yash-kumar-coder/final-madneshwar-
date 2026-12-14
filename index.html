@@ -33,7 +33,7 @@
       align-items: center;
       padding: 100px 5% 80px;
       background: linear-gradient(135deg, rgba(10, 25, 47, 0.70) 0%, rgba(6, 13, 23, 0.94) 100%),
-        url('assets/hero-bg-poster.jpg') center/cover no-repeat;
+        url('assets/hero-bg-poster.jpg') 46% center/cover no-repeat;
       color: #ffffff;
       overflow: hidden;
     }
@@ -106,6 +106,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 46% center;
       z-index: 0;
       pointer-events: none;
     }
@@ -412,17 +413,28 @@
 
     @media (max-width: 640px) {
       .hero-section {
-        padding: 28px 18px 36px;
+        min-height: 440px;
+        padding: 36px 18px 40px;
+      }
+
+      .hero-bg-video {
+        object-position: 46% center;
       }
 
       .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
+        max-width: 350px;
+        margin: 0 auto;
       }
 
       .hero-actions .btn {
         width: 100%;
+        min-height: 46px;
+        padding: 10px 12px !important;
+        font-size: 0.88rem !important;
+        white-space: nowrap;
       }
 
       .stats-container {
