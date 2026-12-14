@@ -13,6 +13,7 @@
   uploadPodFile,
   getAllInquiries,
   updateInquiryStatus,
+  deleteInquiry,
   buildTrackingUrl
 } from './admin-db.js';
 import { escapeHtml, formatDate, formatDateTime } from '../../js/supabase-client.js';
@@ -345,17 +346,22 @@ function renderMessages() {
 
   if (openMsgIndex >= inquiries.length) openMsgIndex = 0;
 
+  const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg>';
+
   listEl.innerHTML = inquiries.map((m, i) => {
     const isNew = (m.status || 'New') === 'New';
     const route = m.origin || m.destination ? `${escapeHtml(m.origin || '—')} &rarr; ${escapeHtml(m.destination || '—')}` : escapeHtml(m.service_mode || m.type || 'Inquiry');
-    return `<button class="msg-row" type="button" data-msg="${i}">
-      <span>
-        <span class="msg-name">${escapeHtml(m.company || m.name || 'Client')}</span>
-        <span class="msg-route" style="display:block">${route}</span>
-        <span class="msg-meta" style="display:block">${escapeHtml(m.phone || m.email || '—')} &middot; ${escapeHtml(formatDate(m.created_at))}</span>
-      </span>
-      <span class="badge ${isNew ? 'new' : 'read'}">${isNew ? 'New' : 'Read'}</span>
-    </button>`;
+    return `<div class="msg-row-item">
+      <button class="msg-row" type="button" data-msg="${i}">
+        <span>
+          <span class="msg-name">${escapeHtml(m.company || m.name || 'Client')}</span>
+          <span class="msg-route" style="display:block">${route}</span>
+          <span class="msg-meta" style="display:block">${escapeHtml(m.phone || m.email || '—')} &middot; ${escapeHtml(formatDate(m.created_at))}</span>
+        </span>
+        <span class="badge ${isNew ? 'new' : 'read'}">${isNew ? 'New' : 'Read'}</span>
+      </button>
+      <button class="msg-del-btn" type="button" data-del-msg="${escapeHtml(m.id)}" aria-label="Delete message">${TRASH_SVG}<span>Delete</span></button>
+    </div>`;
   }).join('');
 
   const m = inquiries[openMsgIndex];
@@ -379,6 +385,7 @@ function renderMessages() {
     <div class="success-actions" style="justify-content:flex-start;margin-top:0">
       ${m.phone ? `<a class="btn orange" href="tel:${escapeHtml(m.phone)}">Call</a>` : ''}
       ${isNew ? '<button class="btn" type="button" id="msgRead">Mark Read</button>' : ''}
+      <button class="btn danger" type="button" id="msgDelete">${TRASH_SVG}<span>Delete</span></button>
     </div>
   `;
 
@@ -393,6 +400,27 @@ function renderMessages() {
       showToast(res.error || 'Could not update message');
     }
   });
+  $('#msgDelete')?.addEventListener('click', () => openDeleteConfirm(m));
+}
+
+let pendingDeleteInquiry = null;
+
+function openDeleteConfirm(inquiry) {
+  if (!inquiry) return;
+  pendingDeleteInquiry = inquiry;
+  const sub = $('#confirmSub');
+  if (sub) sub.textContent = `Message from ${inquiry.company || inquiry.name || 'Client'} will be permanently deleted.`;
+  const modal = $('#confirmModal');
+  if (modal) {
+    modal.hidden = false;
+    $('#confirmCancelBtn')?.focus();
+  }
+}
+
+function closeDeleteConfirm() {
+  pendingDeleteInquiry = null;
+  const modal = $('#confirmModal');
+  if (modal) modal.hidden = true;
 }
 
 function bindEvents() {
@@ -671,12 +699,50 @@ function bindEvents() {
   $('#addAnother')?.addEventListener('click', resetAdd);
 
   $('#msgList')?.addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-del-msg]');
+    if (delBtn) {
+      const id = delBtn.getAttribute('data-del-msg');
+      const target = inquiries.find((item) => String(item.id) === String(id));
+      openDeleteConfirm(target);
+      return;
+    }
     const b = e.target.closest('[data-msg]');
     if (!b) return;
     openMsgIndex = Number(b.getAttribute('data-msg'));
     renderMessages();
     $('#msgLayout').classList.add('open');
     window.scrollTo(0, 0);
+  });
+
+  $('#confirmCancelBtn')?.addEventListener('click', closeDeleteConfirm);
+  $('#confirmModal')?.addEventListener('click', (e) => {
+    if (e.target === $('#confirmModal')) closeDeleteConfirm();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('#confirmModal') && !$('#confirmModal').hidden) closeDeleteConfirm();
+  });
+  $('#confirmDeleteBtn')?.addEventListener('click', async () => {
+    const target = pendingDeleteInquiry;
+    if (!target) return;
+    const btn = $('#confirmDeleteBtn');
+    btn.disabled = true;
+    btn.textContent = 'Deleting...';
+
+    const res = await deleteInquiry(target.id);
+    btn.disabled = false;
+    btn.textContent = 'Delete';
+
+    if (!res.success) {
+      showToast(res.error || 'Could not delete message');
+      return;
+    }
+
+    inquiries = inquiries.filter((item) => String(item.id) !== String(target.id));
+    if (openMsgIndex >= inquiries.length) openMsgIndex = Math.max(0, inquiries.length - 1);
+    $('#msgLayout')?.classList.remove('open');
+    closeDeleteConfirm();
+    renderMessages();
+    showToast('Message deleted');
   });
 
   $('#loginForm')?.addEventListener('submit', async (e) => {

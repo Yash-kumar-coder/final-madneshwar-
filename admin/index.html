@@ -379,8 +379,23 @@
   .tl-meta{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
   .msg-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:22px;align-items:start}
   .msg-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:22px;padding:8px 28px 12px}
-  .msg-row{width:100%;border:0;border-top:1px solid var(--line-soft);background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:21px 2px;min-height:64px}
-  .msg-row:first-child{border-top:0}
+  .msg-row-item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line-soft)}
+  .msg-row-item:first-child{border-top:0}
+  .msg-row{flex:1;min-width:0;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:21px 2px;min-height:64px}
+  .msg-del-btn{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;border:1px solid var(--line);background:#FCFAF7;color:#9A2B14;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;min-height:38px}
+  .msg-del-btn:hover{background:#FFF0E4;border-color:#E7B8A8}
+  .msg-del-btn svg,.btn.danger svg{width:15px;height:15px;flex:0 0 15px;stroke:currentColor}
+  .btn.danger{border-color:#E7B8A8;background:#FFF5F2;color:#9A2B14}
+  .btn.danger:hover{background:#FFE5DE}
+  .btn.danger-solid{border-color:#9A2B14;background:#9A2B14;color:#fff}
+  .btn.danger-solid:hover{background:#7E220F}
+  .confirm-modal{position:fixed;inset:0;z-index:90;background:rgba(20,33,61,.42);display:grid;place-items:center;padding:20px}
+  .confirm-modal[hidden]{display:none}
+  .confirm-card{width:min(100%,370px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(20,33,61,.20)}
+  .confirm-card h2{font-size:20px;margin:0 0 8px}
+  .confirm-card p{margin:0 0 22px;font-size:14.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+  .confirm-actions{display:flex;gap:10px;justify-content:center}
+  .confirm-actions .btn{flex:1;min-height:48px}
   .msg-name{font-size:16px;font-weight:800;color:var(--ink)}
   .msg-meta{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55}
   .msg-route{font-family:"Newsreader",Georgia,serif;font-size:19px;color:var(--navy);margin-top:5px}
@@ -746,6 +761,17 @@
       <button class="btn orange big" id="setPasswordBtn" type="submit">Save Password</button>
     </form>
   </section>
+</div>
+
+<div class="confirm-modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+  <div class="confirm-card">
+    <h2 id="confirmTitle">Delete this message?</h2>
+    <p id="confirmSub">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn" type="button" id="confirmCancelBtn">Cancel</button>
+      <button class="btn danger-solid" type="button" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
