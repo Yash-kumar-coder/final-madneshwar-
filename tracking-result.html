@@ -15,6 +15,14 @@
 </script>
 <link rel="preload" as="image" href="assets/route-truck.png" />
 <title>Track Shipment — Madneshwar Logistics</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQN4XQR3QJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JQN4XQR3QJ');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -177,6 +185,13 @@
   }
   .detail-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
   .detail-value{font-size:17px;font-weight:800;color:var(--ink);margin-top:7px;letter-spacing:-.01em}
+
+  /* Arrived (at destination end, orange like in-progress) */
+  .result.is-arrived .t-dot.end{
+    width:17px;height:17px;border:3px solid var(--orange);background:#fff;
+    box-shadow:0 0 0 4px var(--orange-tint);
+  }
+  .result.is-arrived .track-labels .l-end{color:var(--orange-deep);font-weight:800}
 
   /* Delivered */
   .result.is-delivered .status{background:var(--green-tint);color:var(--green-deep)}
@@ -449,5 +464,6 @@
 </div>
 
 <script type="module" src="js/track.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

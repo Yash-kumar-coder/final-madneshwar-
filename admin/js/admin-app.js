@@ -83,6 +83,7 @@ function statusClass(s) {
   return {
     'In Transit': 'transit',
     'Picked Up': 'transit',
+    'Arrived': 'transit',
     'Delivered': 'delivered',
     'Pending': 'pending',
     'Out for Delivery': 'out',
@@ -100,6 +101,7 @@ function progressForStatus(s) {
     'Picked Up': 25,
     'In Transit': 55,
     'Out for Delivery': 82,
+    'Arrived': 92,
     'Delivered': 100,
     'Cancelled': 0
   }[s] ?? 0;
@@ -149,7 +151,7 @@ function renderDashboard() {
   const kpis = $$('#page-dashboard .kpi-num');
   if (kpis.length >= 4) {
     const total = shipments.length;
-    const transit = shipments.filter((s) => ['In Transit', 'Picked Up', 'Out for Delivery'].includes(s.status)).length;
+    const transit = shipments.filter((s) => ['In Transit', 'Picked Up', 'Out for Delivery', 'Arrived'].includes(s.status)).length;
     const delivered = shipments.filter((s) => s.status === 'Delivered').length;
     const pending = shipments.filter((s) => s.status === 'Pending').length;
     kpis[0].textContent = total;
@@ -163,7 +165,7 @@ function renderDashboard() {
     const st = s.status || 'Pending';
     const matchesFilter =
       dFilter === 'all' ||
-      (dFilter === 'transit' && ['In Transit', 'Picked Up', 'Out for Delivery'].includes(st)) ||
+      (dFilter === 'transit' && ['In Transit', 'Picked Up', 'Out for Delivery', 'Arrived'].includes(st)) ||
       (dFilter === 'delivered' && st === 'Delivered') ||
       (dFilter === 'pending' && st === 'Pending');
     if (!matchesFilter) return false;

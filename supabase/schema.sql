@@ -13,7 +13,7 @@ create table if not exists public.shipments (
   consignment_number text not null unique,
   invoice_number text,
   status text not null default 'Pending'
-    check (status in ('Pending', 'Picked Up', 'In Transit', 'Out for Delivery', 'Delivered', 'Cancelled')),
+    check (status in ('Pending', 'Picked Up', 'In Transit', 'Out for Delivery', 'Arrived', 'Delivered', 'Cancelled')),
   origin text,
   destination text,
   from_city text,
@@ -48,7 +48,7 @@ create table if not exists public.tracking_updates (
   id uuid primary key default gen_random_uuid(),
   shipment_id uuid not null references public.shipments(id) on delete cascade,
   status text not null
-    check (status in ('Pending', 'Picked Up', 'In Transit', 'Out for Delivery', 'Delivered', 'Cancelled')),
+    check (status in ('Pending', 'Picked Up', 'In Transit', 'Out for Delivery', 'Arrived', 'Delivered', 'Cancelled')),
   location text not null,
   note text,
   event_time timestamptz not null default now(),

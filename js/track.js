@@ -27,6 +27,7 @@ const PROGRESS_MAP = {
   'picked up': { progress: 0.16, truckAnchor: 0.72, delivered: false },
   'in transit': { progress: 0.55, truckAnchor: 0.76, delivered: false },
   'out for delivery': { progress: 0.85, truckAnchor: 0.80, delivered: false },
+  arrived: { progress: 1.0, truckAnchor: 0.86, delivered: false, arrived: true },
   delivered: { progress: 1.0, truckAnchor: 0.86, delivered: true },
   cancelled: { progress: 0, truckAnchor: 0.14, delivered: false, static: true, noIdle: true, cancelled: true }
 };
@@ -220,6 +221,7 @@ function renderResult(data) {
   const matchesEndpoint = norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
   const hideNowDot = cfg.progress === 0 || matchesEndpoint;
 
+  result.classList.toggle('is-arrived', !!cfg.arrived);
   result.classList.toggle('is-delivered', cfg.delivered);
   result.classList.toggle('is-cancelled', !!cfg.cancelled);
   el('rStatus').textContent = data.status || 'Pending';
