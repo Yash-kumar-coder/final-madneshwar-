@@ -172,10 +172,39 @@ create policy "Admin delete inquiries"
   to authenticated
   using (true);
 
+-- 4. Page views (public traffic analytics)
+create table if not exists public.page_views (
+  id uuid primary key default gen_random_uuid(),
+  page text not null,
+  referrer text not null default 'Direct',
+  device text not null default 'Desktop',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_page_views_created_at
+  on public.page_views (created_at desc);
+
+alter table public.page_views enable row level security;
+
+drop policy if exists "Anon insert page views" on public.page_views;
+create policy "Anon insert page views"
+  on public.page_views
+  for insert
+  to anon
+  with check (true);
+
+drop policy if exists "Admin read page views" on public.page_views;
+create policy "Admin read page views"
+  on public.page_views
+  for select
+  to authenticated
+  using (true);
+
 -- Explicit table & sequence grants (RLS alone is not enough without table grants)
-revoke all on public.shipments, public.tracking_updates from anon;
+revoke all on public.shipments, public.tracking_updates, public.page_views from anon;
 grant select, insert, update, delete on public.shipments, public.tracking_updates, public.inquiries to authenticated;
-grant insert on public.inquiries to anon;
+grant select on public.page_views to authenticated;
+grant insert on public.inquiries, public.page_views to anon;
 grant usage, select on all sequences in schema public to authenticated;
 
 -- 6. Public Tracking RPC (SECURITY DEFINER)

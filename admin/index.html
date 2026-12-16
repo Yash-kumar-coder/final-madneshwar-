@@ -429,6 +429,10 @@
   .info-row span{color:var(--muted);font-weight:600}
   .info-row strong{color:var(--navy);text-align:right;overflow-wrap:anywhere}
   .more-list{display:grid;gap:0}
+  .traffic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+  .traffic-grid .plain-panel{margin-top:0}
+  .traffic-grid h2{font-size:18px}
+  @media (max-width:1020px){.traffic-grid{grid-template-columns:1fr}}
   .more-item{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--line-soft);background:none;padding:20px 2px;font-size:16px;font-weight:800;color:var(--navy);min-height:64px;text-align:left}
   .more-item:first-child{border-top:0}
   body.on-login .sidebar,body.on-login .main,body.on-login .bottom-nav{display:none !important}
@@ -505,6 +509,10 @@
     <button class="nav-item" type="button" data-go="messages">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
       Messages<span class="count-badge" data-msg-count>3</span>
+    </button>
+    <button class="nav-item" type="button" data-go="traffic">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+      Traffic
     </button>
     <button class="nav-item" type="button" data-website>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6Z"/></svg>
@@ -738,12 +746,49 @@
       </div>
     </div>
 
+    <!-- Traffic -->
+    <div class="page" id="page-traffic" hidden>
+      <div class="sub-head">
+        <h1>Traffic</h1>
+        <div class="head-actions">
+          <button class="btn" type="button" id="refreshTrafficBtn">Refresh</button>
+          <a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Open Google Analytics</a>
+          <a class="btn" href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Open Vercel Analytics</a>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="Traffic summary">
+        <div class="kpi"><div class="kpi-num" id="trToday">0<span class="dot orange"></span></div><div class="kpi-label">Visitors Today</div></div>
+        <div class="kpi"><div class="kpi-num" id="tr7d">0</div><div class="kpi-label">Last 7 Days</div></div>
+        <div class="kpi"><div class="kpi-num" id="tr30d">0</div><div class="kpi-label">Last 30 Days</div></div>
+        <div class="kpi"><div class="kpi-num" id="trTotal">0</div><div class="kpi-label">Total Views</div></div>
+      </section>
+
+      <div class="plain-panel empty" id="trafficEmpty"><img class="empty-logo" src="../assets/logo-only.png" alt="">No visits yet</div>
+
+      <div class="traffic-grid" id="trafficDetails" hidden>
+        <section class="plain-panel" aria-label="Top Pages">
+          <h2>Top Pages</h2>
+          <div class="info-rows" id="trPages"></div>
+        </section>
+        <section class="plain-panel" aria-label="Devices">
+          <h2>Devices</h2>
+          <div class="info-rows" id="trDevices"></div>
+        </section>
+        <section class="plain-panel" aria-label="Sources">
+          <h2>Sources</h2>
+          <div class="info-rows" id="trSources"></div>
+        </section>
+      </div>
+    </div>
+
     <!-- More -->
     <div class="page" id="page-more" hidden>
       <div class="sub-head"><h1>More</h1></div>
       <section class="plain-panel">
         <div class="owner" style="padding:0 0 18px"><div class="owner-avatar" aria-hidden="true"><img src="../assets/logo-only.png" alt=""></div><div class="owner-name">Owner</div></div>
         <div class="more-list">
+          <button class="more-item" type="button" data-go="traffic">Traffic <span>→</span></button>
           <button class="more-item" type="button" data-go="add">Add Shipment <span>→</span></button>
           <button class="more-item" type="button" data-website>Website <span>→</span></button>
           <button class="more-item" type="button" data-go="login">Log Out <span>→</span></button>

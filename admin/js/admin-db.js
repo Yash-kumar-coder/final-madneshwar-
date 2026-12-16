@@ -371,6 +371,21 @@ export async function deleteTrackingUpdate(updateId, shipmentId, fallbackOrigin 
   }
 }
 
+export async function getPageViews() {
+  try {
+    const client = ensureClient();
+    const { data, count, error } = await client
+      .from('page_views')
+      .select('page, referrer, device, created_at', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .limit(5000);
+    if (error) return { success: false, error: error.message };
+    return { success: true, data: data || [], totalCount: count ?? (data ? data.length : 0) };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 // ============================================================================
 // POD STORAGE UPLOAD (Supabase Storage bucket: pods)
 // ============================================================================

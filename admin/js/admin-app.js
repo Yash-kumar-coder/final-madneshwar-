@@ -16,6 +16,7 @@
   getAllInquiries,
   updateInquiryStatus,
   deleteInquiry,
+  getPageViews,
   buildTrackingUrl
 } from './admin-db.js';
 import { escapeHtml, formatDate, formatDateTime } from '../../js/supabase-client.js';
@@ -25,6 +26,8 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 let shipments = [];
 let inquiries = [];
+let pageViews = [];
+let pageViewsTotal = 0;
 let currentShipment = null;
 let pickedStatus = 'Pending';
 let dFilter = 'all';
@@ -107,7 +110,7 @@ function progressForStatus(s) {
   }[s] ?? 0;
 }
 
-const PAGES = ['dashboard', 'shipments', 'add', 'details', 'messages', 'more'];
+const PAGES = ['dashboard', 'shipments', 'add', 'details', 'messages', 'traffic', 'more'];
 
 function showPage(name) {
   if (name === 'login') {
@@ -133,7 +136,7 @@ function showPage(name) {
 }
 
 async function loadData() {
-  const [shipRes, inqRes] = await Promise.all([getAllShipments(), getAllInquiries()]);
+  const [shipRes, inqRes, pvRes] = await Promise.all([getAllShipments(), getAllInquiries(), getPageViews()]);
   if (shipRes.success) {
     shipments = shipRes.data || [];
   } else {
@@ -142,9 +145,69 @@ async function loadData() {
   if (inqRes.success) {
     inquiries = inqRes.data || [];
   }
+  if (pvRes.success) {
+    pageViews = pvRes.data || [];
+    pageViewsTotal = pvRes.totalCount ?? pageViews.length;
+  }
   renderDashboard();
   renderShipments();
   renderMessages();
+  renderTraffic();
+}
+
+function renderTraffic() {
+  const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+  const now = Date.now();
+  const todayKey = istDay(new Date(now));
+  const cut7 = now - 7 * 86400000;
+  const cut30 = now - 30 * 86400000;
+
+  let today = 0;
+  let last7 = 0;
+  let last30 = 0;
+  const pagesMap = new Map();
+  const devicesMap = new Map();
+  const sourcesMap = new Map();
+
+  for (const v of pageViews) {
+    const t = v.created_at ? new Date(v.created_at).getTime() : 0;
+    if (t && istDay(new Date(t)) === todayKey) today += 1;
+    if (t >= cut7) last7 += 1;
+    if (t >= cut30) last30 += 1;
+
+    const p = String(v.page || '/');
+    pagesMap.set(p, (pagesMap.get(p) || 0) + 1);
+    const dev = String(v.device || 'Desktop');
+    devicesMap.set(dev, (devicesMap.get(dev) || 0) + 1);
+    const src = String(v.referrer || 'Direct');
+    sourcesMap.set(src, (sourcesMap.get(src) || 0) + 1);
+  }
+
+  const trToday = $('#trToday');
+  const tr7d = $('#tr7d');
+  const tr30d = $('#tr30d');
+  const trTotal = $('#trTotal');
+  if (trToday) trToday.innerHTML = `${today}<span class="dot orange"></span>`;
+  if (tr7d) tr7d.textContent = last7;
+  if (tr30d) tr30d.textContent = last30;
+  if (trTotal) trTotal.textContent = pageViewsTotal || pageViews.length;
+
+  const emptyEl = $('#trafficEmpty');
+  const detailsEl = $('#trafficDetails');
+  const hasViews = pageViews.length > 0 || pageViewsTotal > 0;
+  if (emptyEl) emptyEl.hidden = hasViews;
+  if (detailsEl) detailsEl.hidden = !hasViews;
+  if (!hasViews) return;
+
+  const renderRows = (targetId, map, limit = 10) => {
+    const el = $(targetId);
+    if (!el) return;
+    const rows = Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, limit);
+    el.innerHTML = rows.map(([k, n]) => `<div class="info-row"><span>${escapeHtml(k)}</span><strong>${n}</strong></div>`).join('');
+  };
+  renderRows('#trPages', pagesMap, 10);
+  renderRows('#trDevices', devicesMap, 5);
+  renderRows('#trSources', sourcesMap, 10);
 }
 
 function renderDashboard() {
@@ -1107,5 +1170,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } finally {
     if (gate) gate.hidden = true;
+  }
+});
+
+$('#refreshTrafficBtn')?.addEventListener('click', async () => {
+  const btn = $('#refreshTrafficBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Refreshing...';
+  }
+  try {
+    const res = await getPageViews();
+    if (res.success) {
+      pageViews = res.data || [];
+      pageViewsTotal = res.totalCount ?? pageViews.length;
+      renderTraffic();
+      showToast('Traffic updated');
+    } else {
+      showToast(res.error || 'Could not load traffic');
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Refresh';
+    }
   }
 });
