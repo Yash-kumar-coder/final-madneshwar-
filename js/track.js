@@ -212,16 +212,20 @@ function initDriveOnView(cfg) {
 function renderResult(data) {
   currentShipment = data;
   const result = el('result');
-  const cfg = getMotionConfig(data.status);
+  const baseCfg = getMotionConfig(data.status);
 
   const fromCity = formatPlace(data.from_city || data.origin || '—');
   const toCity = formatPlace(data.to_city || data.destination || '—');
   const curLoc = formatPlace(data.current_location || fromCity);
   const norm = (v) => String(v || '').trim().toLowerCase();
+  const matchesDest = norm(curLoc) !== '—' && norm(curLoc) === norm(toCity);
+  const cfg = baseCfg.arrived && !matchesDest
+    ? { ...baseCfg, progress: 0.88, truckAnchor: 0.80, arrivedAtDest: false }
+    : { ...baseCfg, arrivedAtDest: !!baseCfg.arrived && matchesDest };
   const matchesEndpoint = norm(curLoc) === norm(fromCity) || norm(curLoc) === norm(toCity) || cfg.delivered;
   const hideNowDot = cfg.progress === 0 || matchesEndpoint;
 
-  result.classList.toggle('is-arrived', !!cfg.arrived);
+  result.classList.toggle('is-arrived', !!cfg.arrivedAtDest);
   result.classList.toggle('is-delivered', cfg.delivered);
   result.classList.toggle('is-cancelled', !!cfg.cancelled);
   el('rStatus').textContent = data.status || 'Pending';
